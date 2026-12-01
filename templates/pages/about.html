@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}关于{% endblock %}
+
+{% block description %}关于本站：站点定位、栏目说明与技术信息{% endblock %}
+
+{% block main %}
+<main id="main" class="page-main">
+    <div class="container">
+      <section class="section">
+        <h1 class="section__title">关于</h1>
+        <p class="section__lead">
+          这是一个用于长期发布文章的独立个人空间：文字、文学创作与技术项目归档在同一份索引里。
+        </p>
+        <p class="section__text">
+          本站不设站内评论区，内容以文章为单位组织；版式上刻意保留目录与页码式的结构线索，方便回看与检索。作者介绍、联系方式与完整栏目说明将在后续补充。
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">本站构成</h2>
+        <ul class="plain-list">
+          <li>首页：目录式索引，按日期排列文章与文学条目。</li>
+          <li>文章页：独立阅读器，可调字号、行宽、正文字体与阅读主题。</li>
+          <li>技术与项目：以条目形式登记，暂不单独建页。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">技术说明</h2>
+        <p class="section__text">
+          运行期为原生 HTML / CSS / JavaScript，无框架、无运行时依赖；页面由 Python + Jinja2 在构建阶段生成静态文件，可直接部署于 GitHub Pages。字体为自托管的思源宋体与思源黑体（SIL OFL 1.1），样式参数集中在 <code>css/variables.css</code>，版式规范见 <code>docs/DESIGN.md</code>。
+        </p>
+      </section>
+    </div>
+  </main>
+{% endblock %}

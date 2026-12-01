@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}首页{% endblock %}
+
+{% block description %}{{ site.description }}{% endblock %}
+
+{% block main %}
+<main id="main" class="home-main">
+
+    <!-- 引言：文案来自 config/site.json 的 home 段 -->
+    <section class="home-intro" aria-labelledby="home-title">
+      <div class="container home-intro__grid">
+        <div class="home-intro__panel" data-panel-canvas>
+          <canvas class="home-panel__canvas" aria-hidden="true"></canvas>
+
+          {%- if home.recent %}
+          <div class="home-recent">
+            <h2 class="home-recent__title">{{ home.recent.title }}</h2>
+            <ul class="home-recent__list">
+              {%- for item in home.recent.links %}
+              <li class="home-recent__item">
+                {%- if item.get('href') %}
+                <a class="home-recent__link" href="{{ url(item.href) }}"{% if item.get('external') %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+                {%- else %}
+                <span class="home-recent__link home-recent__link--plain">{{ item.label }}</span>
+                {%- endif %}
+                {%- if item.get('meta') %}
+                <span class="home-recent__meta">{{ item.meta }}</span>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+
+          <p class="home-intro__kicker">{{ home.kicker }}</p>
+          <dl class="home-facts">
+            {%- for fact in home.facts %}
+            <div class="home-facts__row">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+            {%- endfor %}
+          </dl>
+        </div>
+
+        <div class="home-intro__main">
+          <h1 class="home-title" id="home-title">
+            {%- for line in home.title_lines %}
+            <span class="home-title__line">{{ line.get('text', '') }}{% if line.get('accent') %}<span class="home-title__accent">{{ line.accent }}</span>{% endif %}</span>
+            {%- endfor %}
+          </h1>
+          <p class="home-lede">{{ home.lede }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 索引：条目、计数与分类由构建脚本按 content/articles/ 自动生成 -->
+    <section class="home-index" aria-labelledby="home-index-title">
+      <div class="container">
+        <div class="home-index__band">
+          <h2 class="home-index__title" id="home-index-title">{{ home.index_heading }}</h2>
+          <p class="home-index__sort">{{ index_note }}</p>
+        </div>
+
+        <div class="home-index__grid">
+          <div class="home-index__main">
+            <div class="home-column__head">
+              <h3 class="home-column__title">{{ home.index_column_title }}</h3>
+              <span class="home-column__count">{{ "%02d"|format(articles|length) }} 条</span>
+            </div>
+
+            <ol class="entry-list">
+              {%- for article in articles %}
+              <li class="entry">
+                <span class="entry__no">{{ "%02d"|format(article.number) }}</span>
+                <div class="entry__body">
+                  <p class="entry__title">
+                    <a href="{{ url(article.output) }}">{{ article.title }}</a>
+                  </p>
+                  {%- if article.summary %}
+                  <p class="entry__summary">{{ article.summary }}</p>
+                  {%- endif %}
+                </div>
+                <p class="entry__meta">
+                  <span class="entry__cat">{{ article.category }}</span>
+                  <span class="entry__date">{{ article.date }}</span>
+                </p>
+              </li>
+              {%- endfor %}
+            </ol>
+          </div>
+
+          <aside class="home-side" aria-label="项目、更新与分类">
+            {%- for block in home.sidebar %}
+            <section class="home-side__block" aria-labelledby="side-{{ block.key }}">
+              <h3 class="home-side__title" id="side-{{ block.key }}">{{ block.title }}</h3>
+              {%- if block.kind == 'projects' %}
+              <ul class="entry-list">
+                {%- for item in block['items'] %}
+                <li class="entry entry--compact">
+                  <div class="entry__body">
+                    <p class="entry__title">
+                      {%- if item.get('href') %}
+                      <a href="{{ url(item.href) }}">{{ item.title }}</a>
+                      {%- else %}
+                      {{ item.title }}
+                      {%- endif %}
+                    </p>
+                  </div>
+                  <p class="entry__meta">
+                    <span class="entry__cat">{{ item.category }}</span>
+                    <span class="entry__date">{{ item.date }}</span>
+                  </p>
+                </li>
+                {%- endfor %}
+              </ul>
+              {%- elif block.kind == 'updates' %}
+              <ul class="log">
+                {%- for item in block['items'] %}
+                <li class="log__row">
+                  <time class="log__date" datetime="{{ item.date }}">{{ item.date }}</time>
+                  <span class="log__text">{{ item.text }}</span>
+                </li>
+                {%- endfor %}
+              </ul>
+              {%- elif block.kind == 'taxonomy' %}
+              <ul class="taxonomy">
+                {%- for item in categories %}
+                <li class="taxonomy__row"><span class="taxonomy__name">{{ item.name }}</span><span class="taxonomy__count">{{ "%02d"|format(item.count) }}</span></li>
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </section>
+            {%- endfor %}
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   typography.css — 字体声明与通用排版规则
+   ──────────────────────────────────────────────────────────────────────────
+   字体：思源宋体（Source Han Serif SC）＋思源黑体（Source Han Sans SC）
+   授权：SIL Open Font License 1.1（原始许可文件见 assets/fonts/ 各目录）
+   文件：assets/fonts/source-han-serif/NotoSerifSC-{Regular,Bold}.woff2
+         assets/fonts/source-han-sans/NotoSansSC-{Regular,Bold,Black}.woff2
+   覆盖：单文件覆盖约 7,450 个汉字及常用标点，与 Google Fonts「chinese-simplified」
+         子集一致；新增文章时无需重新生成字体。
+   本文件只负责字族、字面与通用文字外观，不含页面级字号；
+   首页字号见 style.css 的 --home-*，文章字号见 article.css 的 --reader-*。
+   ========================================================================== */
+
+@font-face {
+  font-family: "Source Han Serif SC Web";
+  src: url("../assets/fonts/source-han-serif/NotoSerifSC-Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Han Serif SC Web";
+  src: url("../assets/fonts/source-han-serif/NotoSerifSC-Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Han Sans SC Web";
+  src: url("../assets/fonts/source-han-sans/NotoSansSC-Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Han Sans SC Web";
+  src: url("../assets/fonts/source-han-sans/NotoSansSC-Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 900 字重仅用于首页大标题，独立族名，避免与正文黑体混用 */
+@font-face {
+  font-family: "Source Han Sans SC Display";
+  src: url("../assets/fonts/source-han-sans/NotoSansSC-Black.woff2")
+    format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── 基础文字外观 ─────────────────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
+  color: var(--color-text);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--color-blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 120ms ease-out;
+}
+
+a:hover {
+  color: var(--color-blue-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-blue);
+  color: var(--color-blue-on);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+pre {
+  font-family: var(--font-mono);
+}
+
+strong,
+b {
+  font-weight: var(--type-weight-bold);
+}
+
+small {
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-lh);
+  color: var(--color-text-secondary);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: var(--border-item) solid var(--color-rule-soft);
+}
+
+/* 等宽数字：日期、编号、统计 */
+.u-tabular {
+  font-variant-numeric: tabular-nums;
+}

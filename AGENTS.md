@@ -1,82 +1,78 @@
 # AGENTS.md
 
-本文件约束后续 AI Agent 在本仓库内的开发行为。开始任何改动前请完整阅读。
+本文件约束后续 AI Agent 在本仓库内的开发行为。**改任何内容前，先读 `docs/DESIGN.md`（设计规范）与本文件。**
 
-## 一、项目定位
+## 一、工程形态（最重要）
 
-面向 GitHub Pages 部署的个人静态网站。当前处于工程初始化阶段：目录结构、最小可运行页面、基础样式变量、交互入口与文档已就绪，视觉风格与正式内容尚未确定。
-
-## 二、技术栈与硬性约束
-
-- 只使用原生 HTML5、CSS3、JavaScript。
-- 不引入任何前端框架（React / Vue / Svelte / Angular 等）、CSS 框架（Tailwind、Bootstrap 等）、UI 组件库、包管理器依赖或构建工具（Vite / webpack / esbuild 等）。
-- 不引入服务端代码、数据库、API 网关或需要运维的中间件。
-- 不自行下载第三方字体、图片、图标、音视频素材；需要素材时先向用户确认来源与授权。
-- 资源引用一律使用相对路径，禁止以 `/` 开头的根路径引用，以保证 `https://<用户名>.github.io/<仓库名>/` 子路径部署可用。
-
-## 三、目录约定
+站点是**构建生成的**：
 
 ```
-personal-website/
-├── index.html          首页
-├── pages/              二级页面
-├── css/reset.css       样式重置（只做归一化）
-├── css/style.css       全局样式与设计变量
-├── js/main.js          交互逻辑入口
-├── assets/images       图片
-├── assets/icons        图标
-├── assets/fonts        字体
-├── assets/media        音视频
-├── docs/DEVELOPMENT.md 开发与部署文档
-├── .nojekyll           禁用 Jekyll
-├── .gitignore
-├── AGENTS.md
-└── README.md
+content/articles/*.html  +  templates/  +  config/site.json  +  css/ js/ assets/
+        └───────────── python scripts/build.py ─────────────→  dist/
 ```
 
-- 新页面放入 `pages/`，资源引用加 `../` 前缀。
-- 新增素材必须放入 `assets/` 下对应子目录，不得散落在根目录。
-- 空目录保留 `.gitkeep`；目录首次出现真实文件后可删除该占位文件。
+- **只改源文件**：`content/`、`templates/`、`config/`、`css/`、`js/`、`assets/`、`docs/`。
+- **绝不手改 `dist/`**：它是生成物，每次构建清空重建；已在 `.gitignore` 中，不得提交。
+- 仓库根目录**没有** `index.html` / `pages/`，请勿重新创建（会与模板形成第二份真源）。
+- 构建：`python scripts/build.py`（依赖仅 `jinja2`，见 `requirements.txt`）。
+- 预览：`python scripts/preview.py`（构建 + 起服务）；改文件频繁时用 `--watch` 自动重建。
+- 推送 `main` 后由 `.github/workflows/deploy.yml` 自动构建并部署；构建失败不部署。
 
-## 四、编码规范
+## 二、项目定位
 
-### HTML
+面向 GitHub Pages 的个人静态网站，用于长期发布文章、文学创作、评论与技术项目。当前：视觉系统、首页、文章阅读器、公共模板、内容驱动的构建与 Actions 自动部署均已完成。文章内容仍为明确标注的占位文本。
 
-- 每个页面必须是完整文档：`<!DOCTYPE html>`、`<html lang="zh-CN">`、`<head>` 含 `charset` / `viewport` / `title` / `description`。
-- 样式与脚本引用顺序：`reset.css` → `style.css` → `js/main.js`（`defer`）。
-- 结构保持 `header`（含 `nav[aria-label]`）→ `main` → `footer`；每页仅一个 `<h1>`。
-- 当前导航项标注 `aria-current="page"`。
-- 属性值使用双引号，层级缩进两空格。
+## 三、内容与构建约定
 
-### CSS
+- 文章源文件放 `content/articles/<slug>.html`，slug 只用小写字母、数字与连字符。
+- front matter 必填：`title`、`date`、`category`、`layout`、`summary`、`status`；可选：`subtitle`、`author`、`updated`。
+- `layout` 只能是 `literary`（首行缩进）或 `essay`（不缩进）。
+- `status`：`published`（生成 + 进索引）/ `sample`（生成 + noindex + 不进索引）/ `draft`（默认不生成）。
+- 首页索引、编号、栏目计数、分类统计、排序说明、阅读时间全部由构建脚本生成，**禁止在 `templates/pages/index.html` 里硬编码条目**。
+- 正文里的资源路径写「站点根相对路径」（`assets/images/x.png`），构建会按输出层级补前缀；不要手写 `../`。
+- 首页蓝色块的「最近作品」条目放 `config/site.json` → `home.recent.links`，不要在模板里硬编码；`href` 留空即渲染为纯文本。
+- 粒子背景在 `js/home-panel.js`，只允许原生 Canvas 2D：不引第三方动画库，且必须保留 `prefers-reduced-motion` 与页面隐藏时的暂停逻辑。
+- 构建只读源文件，不得写回 `content/`。
 
-- 设计属性（颜色、字体、间距、圆角、过渡）统一定义在 `:root` 自定义变量中，规则内不写死具体值。
-- `reset.css` 不包含任何视觉风格；主题相关规则只写在 `style.css`。
-- 类名采用 `block__element--modifier` 风格，保持语义化。
-- 避免 `!important`；避免内联样式。
+## 四、模板与配置约定
 
-### JavaScript
+- 页面模板 `{% extends "base.html" %}`，只覆盖指定块。
+- 全站公共内容只能在 `config/site.json`；模板里不得重复硬编码站名、期号、导航、版权、页脚。
+- 站内链接写站点根相对路径，由 `url()` 换算；禁止 `/` 开头。
+- 未建页面在 `nav` 里标 `pending: true`。
+- Jinja 为 `StrictUndefined`；可选字段用 `item.get('key')`，键名 `items` 与字典方法冲突时用 `block['items']`。
+- 新增非文章页面：模板放 `templates/pages/`，在 `scripts/build.py` 的 `PAGES` 登记 `template / output / active / body_class / end_mark`。
+- 新增文章**不需要**登记：文件放进 `content/articles/` 即被自动发现。
 
-- 使用 IIFE 或模块作用域包裹，避免污染全局。
-- 严格模式（`"use strict"`）。
-- DOM 查询与监听在 `DOMContentLoaded` 之后执行，脚本以 `defer` 引入。
-- 不引入外部 CDN 脚本。
+## 五、CSS / JS 规范
 
-## 五、阶段边界
+- 设计值一律走 `css/variables.css` 的变量（`--font/--color/--border/--space/--type/--home/--reader`）。
+- 首页参数只用 `--home-*`，阅读器只用 `--reader-*`；不得通过改全局 `body`/`h1`/`p` 字号影响另一类页面。
+- 不使用 `!important`；不靠追加覆盖解决冲突，改源头。
+- 中文不用 `font-style: italic`；不用透明度制造低对比文字。
+- 阅读器状态只写 `localStorage` 的 `yg.reader`；脚本零依赖、IIFE + 严格模式。
+- 文章页 `<head>` 的阅读偏好引导脚本（`partials/reader-bootstrap.html`）必须在样式表之前。
 
-- 当前阶段已完成工程初始化。**不得自行进入下一阶段**，包括：确定视觉风格、批量生成文章内容、填充虚构个人信息、开发复杂交互功能。
-- 视觉风格、文案内容、页面清单等决策需由用户明确下达后再实施。
-- 用户未明确要求的重构、依赖引入、目录调整一律不做。
+## 六、阶段边界与版面红线
 
-## 六、安全与 Git 约束
+- 不擅自扩展 Essays / Works / Projects 页面；不把占位内容改写为虚构的个人经历或成果。
+- 占位文本必须显式标注（「占位标题：」「占位项目：」）。
+- 明暗模式分两套：首页 / 关于页用版头开关（`html[data-theme]` + `js/theme.js`）；文章页用阅读器自己的明亮 / 纸张 / 夜间三主题。两套互不干扰，不要合并。
+- 结构线只用 1 / 2 / 3 / 4px；不使用阴影、渐变、玻璃拟态、发光。
+- 首页至少保留一处克莱因蓝实色构成；条目不做圆角卡片、不用胶囊按钮与装饰图标。
+- 允许小幅调整布局与字号，但必须同步更新 `docs/DESIGN.md` 第八节。
+- 不引入 Markdown 转换或其他 Python 依赖；如确需，先与用户确认，并作为独立步骤加入 `scripts/`。
 
-- 未经用户明确授权，禁止执行 `git push`、修改远程仓库地址、部署站点、创建 Release。
-- 提交前先查看 `git status` 与 `git diff`，只提交本任务范围内的文件。
-- 已存在的工程文件不得覆盖或删除；如需改动，先说明原因与影响范围。
-- `.gitignore` 中已排除缓存与临时文件，不得为提交便利而放宽排除规则。
+## 七、安全与 Git 约束
 
-## 七、交付与验证
+- 未经用户明确授权，禁止 `git push`、修改远程地址、部署、创建 Release。
+- 提交前查看 `git status` / `git diff`；`dist/` 不得提交。
+- 不覆盖或删除既有源文件；确需删除先说明原因。
+- `.github/workflows/deploy.yml` 是部署入口，修改需说明影响。
 
-- 每次改动后通过 `python -m http.server 8000` 在 <http://localhost:8000> 验证。
-- 验证项：页面可打开、导航双向跳转正常、样式与脚本均返回 200、浏览器控制台无报错。
-- 交付说明需包含：改动文件清单、验证结果、遗留问题。
+## 八、交付与验证
+
+- 构建：`python scripts/build.py` 必须输出「校验通过」。
+- 预览：`python scripts/preview.py`（默认 8000，`--watch` 自动重建）。
+- 必查：首页与文章页可打开；新增文章后索引/计数/分类自动更新；改配置后所有页面同步；阅读器四项设置与持久化；390 / 768 / 1440 / 1920 / 2560 无横向溢出；禁用 JS 时版头版底仍在。
+- 交付说明包含：改动文件、构建结果、与规范的差异、遗留问题。

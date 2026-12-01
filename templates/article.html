@@ -1,0 +1,87 @@
+{#-
+  article.html — 单篇文章模板（由构建脚本按 content/articles/*.html 渲染）
+  可用变量：article（由 build.py 组装）、site、nav、footer、rel、url()
+  article 字段：title / subtitle / author / date / updated / category / summary /
+                layout(literary|essay) / number / reading_minutes / body / noindex / output
+-#}
+{% extends "base.html" %}
+
+{% block html_attrs %} data-reader-theme="paper" data-reader-width="standard" data-reader-font="serif"{% endblock %}
+
+{% block title %}{{ article.title }} | {{ site.name }}{% endblock %}
+
+{% block description %}{{ article.summary or site.description }}{% endblock %}
+
+{% block head_pre_css %}
+  {% include "partials/reader-bootstrap.html" %}
+{% endblock %}
+
+{% block head_extra %}
+  {%- if article.noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+{% endblock %}
+
+{% block head_reader_css %}
+  <link rel="stylesheet" href="{{ rel }}css/article.css">
+{% endblock %}
+
+{% block skip_label %}跳到正文{% endblock %}
+
+{% block main %}
+<main id="main" class="reader">
+  <div class="reader__column">
+
+    <div class="reader__bar">
+      <a class="reader__back" href="{{ url('index.html') }}#home-index-title">← 返回文章索引</a>
+      <button class="reader__toggle" id="reader-toggle" type="button" aria-expanded="false" aria-controls="reader-panel">
+        阅读设置
+      </button>
+    </div>
+
+    {% include "partials/reader-panel.html" %}
+
+    <article class="article">
+      <header class="article__header">
+        <p class="article__kicker">
+          <span class="article__cat">{{ article.category }}</span>
+          {%- if article.number %}
+          <span class="article__no">No. {{ "%02d"|format(article.number) }}</span>
+          {%- else %}
+          <span class="article__no">{{ article.status_label }}</span>
+          {%- endif %}
+        </p>
+        <h1 class="article__title">{{ article.title }}</h1>
+        {%- if article.subtitle %}
+        <p class="article__subtitle">{{ article.subtitle }}</p>
+        {%- endif %}
+        <ul class="article__meta">
+          {%- if article.author %}
+          <li>作者 <strong>{{ article.author }}</strong></li>
+          {%- endif %}
+          <li>发布 <time datetime="{{ article.date }}">{{ article.date }}</time></li>
+          {%- if article.updated %}
+          <li>更新 <time datetime="{{ article.updated }}">{{ article.updated }}</time></li>
+          {%- endif %}
+          <li>阅读 约 {{ article.reading_minutes }} 分钟</li>
+        </ul>
+        <hr class="article__rule">
+      </header>
+
+      <div class="article__body article__body--{{ article.layout }}">
+        {{ article.body | safe }}
+      </div>
+
+      <footer class="article__footer">
+        <p class="article__end">End</p>
+        <a class="article__back-link" href="{{ url('index.html') }}#home-index-title">返回文章索引</a>
+      </footer>
+    </article>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ rel }}js/main.js" defer></script>
+  <script src="{{ rel }}js/reader.js" defer></script>
+{% endblock %}

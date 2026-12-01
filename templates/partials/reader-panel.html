@@ -1,0 +1,47 @@
+{#-
+  partials/reader-panel.html — 阅读设置面板（默认收起）
+  交互见 js/reader.js；新增主题时同步 css/variables.css 的 html[data-reader-theme]。
+-#}
+<div class="reader-panel" id="reader-panel" hidden>
+  <div class="reader-panel__grid">
+    <div class="reader-group" role="group" aria-labelledby="reader-group-size">
+      <span class="reader-group__label" id="reader-group-size">字号</span>
+      <div class="reader-group__options">
+        <button class="reader-option" type="button" data-reader-size="smaller" aria-label="减小字号">A−</button>
+        <button class="reader-option" type="button" data-reader-size="larger" aria-label="增大字号">A＋</button>
+        <span class="reader-option reader-option__value" data-reader-size-value aria-live="polite">18px</span>
+      </div>
+    </div>
+
+    <div class="reader-group" role="group" aria-labelledby="reader-group-width">
+      <span class="reader-group__label" id="reader-group-width">阅读宽度</span>
+      <div class="reader-group__options">
+        <button class="reader-option" type="button" data-reader-width-value="narrow" aria-pressed="false">窄幅</button>
+        <button class="reader-option" type="button" data-reader-width-value="standard" aria-pressed="true">标准</button>
+        <button class="reader-option" type="button" data-reader-width-value="wide" aria-pressed="false">宽幅</button>
+      </div>
+    </div>
+
+    <div class="reader-group" role="group" aria-labelledby="reader-group-font">
+      <span class="reader-group__label" id="reader-group-font">正文字体</span>
+      <div class="reader-group__options">
+        <button class="reader-option" type="button" data-reader-font-value="serif" aria-pressed="true">宋体</button>
+        <button class="reader-option" type="button" data-reader-font-value="sans" aria-pressed="false">黑体</button>
+      </div>
+    </div>
+
+    <div class="reader-group" role="group" aria-labelledby="reader-group-theme">
+      <span class="reader-group__label" id="reader-group-theme">阅读主题</span>
+      <div class="reader-group__options">
+        <button class="reader-option" type="button" data-reader-theme-value="light" aria-pressed="false">明亮</button>
+        <button class="reader-option" type="button" data-reader-theme-value="paper" aria-pressed="true">纸张</button>
+        <button class="reader-option" type="button" data-reader-theme-value="dark" aria-pressed="false">夜间</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reader-panel__footer">
+    <p class="reader__hint">设置保存在本机浏览器，仅影响文章页。按 Esc 收起面板。</p>
+    <button class="reader__reset" id="reader-reset" type="button">恢复默认</button>
+  </div>
+</div>

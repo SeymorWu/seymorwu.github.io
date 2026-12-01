@@ -30,9 +30,25 @@
     document.documentElement.classList.add("js-ready");
   }
 
+  /**
+   * 标记尚未建立的页面入口：阻止默认跳转，避免制造死链。
+   */
+  function disablePendingLinks() {
+    var pendingLinks = document.querySelectorAll('a[aria-disabled="true"]');
+
+    pendingLinks.forEach(function (link) {
+      link.setAttribute("tabindex", "-1");
+
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+      });
+    });
+  }
+
   function init() {
     markScriptReady();
     setCurrentYear();
+    disablePendingLinks();
   }
 
   if (document.readyState === "loading") {

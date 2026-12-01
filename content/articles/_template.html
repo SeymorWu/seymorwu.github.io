@@ -1,0 +1,81 @@
+<!--
+  文章源文件模板
+  ────────────────────────────────────────────────────────────────────────────
+  复制本文件为 content/articles/<slug>.html（slug 用小写字母、数字与连字符），
+  修改顶部元信息与正文，然后运行 python scripts/build.py（或推送到 main 由 Actions 构建）。
+
+  元信息（两个 --- 之间）：
+    title     必需  文章标题
+    subtitle  可选  副标题
+    author    可选  作者；留空则不输出作者项
+    date      必需  发布日期 YYYY-MM-DD（决定排序）
+    updated   可选  更新日期 YYYY-MM-DD
+    category  必需  分类名（用于首页分类索引统计）
+    layout    必需  literary（文学，首行缩进 2em）| essay（评论/技术，不缩进）
+    summary   必需  摘要，显示在首页索引
+    status    必需  published（发布）| sample（示例，不进索引）| draft（草稿，默认不生成）
+
+  正文：普通 HTML 片段。可用 class 见 docs/DESIGN.md 第六节；
+        可用 <h2>/<h3>/<p>/<blockquote>/<figure>/<table>/<pre><code>/<ul>/<ol>/
+        <sup class="footnote-ref"> + <div class="article__notes">。
+        图片放在 assets/images/，正文里的相对路径由构建脚本自动补全，写 `assets/images/x.png` 即可。
+
+  阅读时间由构建脚本按正文字数自动计算，无需填写。
+-->
+---
+title: 文章标题（替换为真实标题）
+subtitle: 可选的副标题
+author: 
+date: 2026-01-01
+updated: 
+category: 随笔
+layout: literary
+summary: 一句话摘要，显示在首页索引中。
+status: draft
+---
+
+<p class="article__note">这是一篇草稿示例。把 status 改为 published 后，构建会把本文加入首页索引。</p>
+
+<p>正文第一段。</p>
+
+<h2>二级标题</h2>
+
+<p>正文段落。<a href="#">链接示例</a>，<strong>强调示例</strong>。</p>
+
+<blockquote>
+  <p>引用示例。</p>
+</blockquote>
+
+<figure>
+  <img src="assets/images/sample-figure.svg" alt="配图替代文本" width="1200" height="630" loading="lazy">
+  <figcaption>图 1　图片说明。</figcaption>
+</figure>
+
+<div class="table-wrap">
+  <table>
+    <caption class="article__caption">表 1　表格标题</caption>
+    <thead>
+      <tr><th scope="col">列一</th><th scope="col">列二</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>单元格</td><td>单元格</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<pre><code>// 代码块
+const example = true;</code></pre>
+
+<ul>
+  <li>列表项一；</li>
+  <li>列表项二。</li>
+</ul>
+
+<p>脚注示例<sup class="footnote-ref"><a href="#fn1" id="ref1">1</a></sup>。</p>
+
+<div class="article__notes" role="doc-endnotes">
+  <h2 class="article__notes-title">脚注</h2>
+  <ol>
+    <li id="fn1">脚注内容。<a href="#ref1" aria-label="返回正文">↩</a></li>
+  </ol>
+</div>

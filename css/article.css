@@ -1,0 +1,596 @@
+﻿/* ==========================================================================
+   article.css — 文章页与阅读器
+   依赖：reset.css → variables.css → typography.css → style.css → article.css
+   规范：docs/DESIGN.md（阅读排版参数、主题、交互）
+   ──────────────────────────────────────────────────────────────────────────
+   作用域：仅 .page--reader 生效，不影响首页与其他页面
+   结构：01 页面外壳 / 02 阅读工具条与设置面板 / 03 文章头 /
+         04 正文排版 / 05 正文元素 / 06 脚注与结束标记 / 07 主题适配 / 08 响应式
+   ========================================================================== */
+
+/* ── 01 页面外壳 ───────────────────────────────────────────────────── */
+.page--reader {
+  background-color: var(--reader-bg);
+  color: var(--reader-text);
+  font-family: var(--reader-font);
+}
+
+.reader {
+  flex: 1 1 auto;
+  padding-block: var(--reader-top-space) var(--reader-bottom-space);
+}
+
+/* 内容列：标题、元信息、正文、工具条共用同一宽度 */
+.reader__column {
+  width: 100%;
+  max-width: var(--reader-max-width);
+  margin-inline: auto;
+  padding-inline: var(--reader-gutter);
+}
+
+/* ── 02 阅读工具条与设置面板 ───────────────────────────────────────── */
+.reader__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-7);
+  border-bottom: 1px solid var(--reader-rule);
+}
+
+.reader__back {
+  font-family: var(--font-sans);
+  font-size: var(--reader-meta-size);
+  font-weight: var(--type-weight-semibold);
+  color: var(--reader-link);
+  text-decoration: none;
+}
+
+.reader__back:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.reader__toggle {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--reader-rule);
+  background-color: transparent;
+  color: var(--reader-text);
+  font-family: var(--font-sans);
+  font-size: var(--reader-meta-size);
+  font-weight: var(--type-weight-semibold);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.reader__toggle:hover {
+  background-color: var(--reader-accent-bg);
+}
+
+.reader__toggle[aria-expanded="true"] {
+  background-color: var(--reader-text);
+  color: var(--reader-bg);
+}
+
+.reader-panel {
+  margin-bottom: var(--space-8);
+  padding: var(--space-5);
+  border: 1px solid var(--reader-rule);
+  background-color: var(--reader-accent-bg);
+}
+
+.reader-panel[hidden] {
+  display: none;
+}
+
+.reader-panel__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+
+.reader-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.reader-group__label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: var(--type-weight-bold);
+  letter-spacing: 0.06em;
+  color: var(--reader-text-secondary);
+}
+
+.reader-group__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.reader-option {
+  min-width: 3.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--reader-rule);
+  background-color: var(--reader-bg);
+  color: var(--reader-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: var(--type-weight-semibold);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.reader-option:hover {
+  background-color: var(--reader-accent-bg);
+}
+
+.reader-option[aria-pressed="true"] {
+  background-color: var(--reader-text);
+  border-color: var(--reader-text);
+  color: var(--reader-bg);
+}
+
+.reader-option__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: var(--type-weight-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--reader-text);
+}
+
+.reader-panel__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--reader-rule);
+  font-family: var(--font-sans);
+}
+
+.reader__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--reader-text-secondary);
+}
+
+.reader__reset {
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--reader-link);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: var(--type-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ── 03 文章头 ─────────────────────────────────────────────────────── */
+.article__kicker {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--reader-meta-size);
+  font-weight: var(--type-weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--reader-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.article__cat {
+  color: var(--reader-link);
+  font-weight: var(--type-weight-bold);
+}
+
+.article__no {
+  margin-left: var(--space-3);
+}
+
+.article__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--reader-title-size);
+  font-weight: var(--type-weight-bold);
+  line-height: var(--reader-title-lh);
+  letter-spacing: 0.01em;
+  color: var(--reader-text);
+}
+
+.article__subtitle {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--reader-subtitle-size);
+  font-weight: var(--type-weight-regular);
+  line-height: var(--reader-subtitle-lh);
+  color: var(--reader-text-secondary);
+}
+
+.article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: var(--reader-meta-size);
+  line-height: 1.6;
+  color: var(--reader-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.article__meta strong {
+  color: var(--reader-text);
+  font-weight: var(--type-weight-semibold);
+}
+
+.article__rule {
+  margin: var(--space-7) 0 0;
+  border: 0;
+  border-top: 3px solid var(--reader-rule);
+}
+
+/* ── 04 正文排版 ───────────────────────────────────────────────────── */
+.article__body {
+  margin-top: var(--reader-top-space);
+  font-family: var(--reader-font);
+  font-size: var(--reader-body-size);
+  font-weight: var(--type-weight-regular);
+  line-height: var(--reader-body-lh);
+  letter-spacing: var(--reader-body-tracking);
+  color: var(--reader-text);
+}
+
+.article__body > p {
+  margin: 0;
+}
+
+.article__body > p + p,
+.article__body > * + * {
+  margin-top: var(--reader-para-gap);
+}
+
+/* 文学作品：首行缩进两字（说明类段落除外） */
+.article__body--literary > p:not(.article__note) {
+  text-indent: 2em;
+}
+
+/* 评论/技术文章：不缩进 */
+.article__body--essay > p {
+  text-indent: 0;
+}
+
+/* 文章内的说明段：无衬线、无缩进、浅蓝底 */
+.article__note {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--reader-link);
+  background-color: var(--reader-accent-bg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  text-indent: 0;
+  color: var(--reader-text-secondary);
+}
+
+/* 表格标题 */
+.article__body caption {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--reader-caption-size);
+  line-height: 1.6;
+  text-align: start;
+  color: var(--reader-text-secondary);
+}
+
+/* ── 05 正文元素 ───────────────────────────────────────────────────── */
+.article__body h2 {
+  margin: var(--reader-h2-gap-top) 0 var(--reader-h2-gap-bottom);
+  font-family: var(--font-serif);
+  font-size: var(--reader-h2-size);
+  font-weight: var(--type-weight-bold);
+  line-height: var(--reader-heading-lh);
+  color: var(--reader-text);
+}
+
+.article__body h3 {
+  margin: calc(var(--reader-h2-gap-top) * 0.8) 0
+    var(--reader-h2-gap-bottom);
+  font-family: var(--font-serif);
+  font-size: var(--reader-h3-size);
+  font-weight: var(--type-weight-semibold);
+  line-height: var(--reader-heading-lh);
+  color: var(--reader-text);
+}
+
+.article__body h2 + p,
+.article__body h3 + p {
+  margin-top: 0;
+}
+
+.article__body a {
+  color: var(--reader-link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.article__body a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.article__body blockquote {
+  margin: var(--reader-para-gap) 0;
+  padding: var(--space-4) var(--space-6);
+  border-left: var(--border-quote) solid var(--reader-link);
+  background-color: var(--reader-accent-bg);
+  font-size: 1em;
+  color: var(--reader-text);
+}
+
+.article__body blockquote p + p {
+  margin-top: var(--space-3);
+}
+
+.article__body ul,
+.article__body ol {
+  margin: var(--reader-para-gap) 0;
+  padding-left: 1.6em;
+}
+
+.article__body ul {
+  list-style: disc outside;
+}
+
+.article__body ol {
+  list-style: decimal outside;
+}
+
+.article__body li + li {
+  margin-top: 0.4em;
+}
+
+.article__body figure {
+  margin: var(--reader-para-gap) 0;
+}
+
+.article__body figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--reader-rule);
+}
+
+.article__body figcaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--reader-caption-size);
+  line-height: 1.6;
+  color: var(--reader-text-secondary);
+}
+
+.article__body table {
+  width: 100%;
+  margin: var(--reader-para-gap) 0;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.article__body th,
+.article__body td {
+  border: 1px solid var(--reader-rule);
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  vertical-align: top;
+}
+
+.article__body th {
+  background-color: var(--reader-accent-bg);
+  font-weight: var(--type-weight-semibold);
+}
+
+/* 宽表格：自身滚动，不撑破页面 */
+.article__body .table-wrap {
+  margin: var(--reader-para-gap) 0;
+  overflow-x: auto;
+}
+
+.article__body .table-wrap table {
+  margin: 0;
+  min-width: 32rem;
+}
+
+.article__body code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--reader-rule);
+  background-color: var(--reader-accent-bg);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.article__body pre {
+  margin: var(--reader-para-gap) 0;
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+  border: 1px solid var(--reader-rule);
+  background-color: var(--reader-accent-bg);
+  font-family: var(--font-mono);
+  font-size: var(--reader-code-size);
+  line-height: 1.7;
+  color: var(--reader-text);
+}
+
+.article__body pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.article__body hr {
+  margin: var(--space-10) auto;
+  width: 6rem;
+  border: 0;
+  border-top: 2px solid var(--reader-rule);
+}
+
+/* 脚注 */
+.article__notes {
+  margin-top: var(--space-12);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--reader-rule);
+  font-family: var(--font-sans);
+  font-size: var(--reader-footnote-size);
+  line-height: 1.7;
+  color: var(--reader-text-secondary);
+}
+
+.article__notes-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--reader-footnote-size);
+  font-weight: var(--type-weight-bold);
+  letter-spacing: 0.06em;
+  color: var(--reader-text);
+}
+
+.article__notes ol {
+  margin: 0;
+  padding-left: 1.4em;
+  list-style: decimal outside;
+}
+
+.article__notes li + li {
+  margin-top: var(--space-2);
+}
+
+.article__notes a {
+  color: var(--reader-link);
+}
+
+sup.footnote-ref {
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+sup.footnote-ref a {
+  text-decoration: none;
+  font-weight: var(--type-weight-semibold);
+}
+
+/* ── 06 结束标记 ───────────────────────────────────────────────────── */
+.article__footer {
+  margin-top: var(--reader-bottom-space);
+  padding-top: var(--space-5);
+  border-top: 3px solid var(--reader-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+}
+
+.article__end {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--type-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--reader-link);
+}
+
+.article__back-link {
+  font-size: 15px;
+  font-weight: var(--type-weight-semibold);
+  color: var(--reader-text);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.article__back-link:hover {
+  color: var(--reader-link);
+}
+
+/* ── 07 页脚的主题适配（页头为品牌蓝，各主题下保持一致）─────────────── */
+.page--reader .site-footer {
+  background-color: var(--reader-bg);
+  border-top-color: var(--reader-rule);
+}
+
+.page--reader .site-footer__label,
+.page--reader .site-footer__text {
+  color: var(--reader-text-secondary);
+}
+
+.page--reader .site-footer__mark,
+.page--reader .site-footer__link {
+  color: var(--reader-link);
+}
+
+/* ── 08 响应式 ─────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --reader-gutter: var(--reader-gutter-narrow);
+    --reader-title-size: 30px;
+    --reader-subtitle-size: 19px;
+    --reader-h2-size: 23px;
+    --reader-h3-size: 20px;
+    --reader-top-space: 28px;
+    --reader-bottom-space: 56px;
+    --reader-para-gap: 1.1em;
+  }
+
+  .reader__bar {
+    margin-bottom: var(--space-6);
+  }
+
+  .article__meta {
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .reader-panel {
+    padding: var(--space-4);
+  }
+}
+
+/* 打印：去掉工具条与页面外壳 */
+@media print {
+  .reader__bar,
+  .reader-panel,
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none;
+  }
+
+  .page--reader {
+    background: #fff;
+    color: #000;
+  }
+
+  .reader {
+    padding: 0;
+  }
+
+  .reader__column {
+    max-width: none;
+    padding: 0;
+  }
+}

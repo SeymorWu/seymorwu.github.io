@@ -1,0 +1,269 @@
+/* ==========================================================================
+   variables.css — 全站设计参数（Single Source of Truth 的代码侧）
+   规范文档：docs/DESIGN.md
+   ──────────────────────────────────────────────────────────────────────────
+   命名空间：
+   --font-*    字体族
+   --color-*   全站配色
+   --border-*  结构线粗细
+   --space-*   通用间距刻度
+   --type-*    全站通用排版参数
+   --home-*    首页布局与排版参数
+   --reader-*  文章阅读器专用参数
+   规则：页面样式只引用这些变量，不写死颜色、字号、线宽。
+   ========================================================================== */
+
+:root {
+  /* ── 字体族 ──────────────────────────────────────────────────────── */
+  --font-serif: "Source Han Serif SC Web", "Source Han Serif SC",
+    "Noto Serif CJK SC", "Noto Serif SC", "思源宋体", "Songti SC", SimSun,
+    Georgia, serif;
+  --font-sans: "Source Han Sans SC Web", "Source Han Sans SC", "Noto Sans SC",
+    "思源黑体", "PingFang SC", "Microsoft YaHei", Arial, system-ui, sans-serif;
+  --font-display: "Source Han Sans SC Display", var(--font-sans);
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas,
+    "Courier New", monospace;
+
+  /* ── 配色（克莱因蓝体系）────────────────────────────────────────── */
+  --color-blue: #002fa7;          /* 品牌主色 */
+  --color-blue-hover: #002078;    /* 悬停态 */
+  --color-blue-soft: #e8edfa;     /* 浅蓝辅助背景 */
+  --color-blue-deep: #182444;     /* 深蓝区块 */
+  --color-blue-on: #ffffff;       /* 蓝底上的文字 */
+  --color-blue-rgb: 0, 47, 167;
+  --color-accent: #002fa7;           /* 文字/链接/编号用的强调色（暗色下换成浅蓝） */
+  --color-accent-hover: #002078;
+
+  /* 页头：两种主题下都保持克莱因蓝实色块 */
+  --color-header-bg: #002fa7;
+  --color-header-rule: #182444;
+  --color-header-text: #ffffff;
+  --color-header-text-dim: rgba(255, 255, 255, 0.82);
+
+  --color-bg-home: #f4f3ee;       /* 首页背景 */
+  --color-bg: #faf9f6;            /* 普通内容页背景 */
+  --color-white: #ffffff;
+
+  --color-text: #191919;          /* 主文字 */
+  --color-text-secondary: #666666;/* 次要文字 */
+  --color-text-on-blue-soft: rgba(255, 255, 255, 0.82);
+
+  --color-rule: #202020;          /* 主要结构线 */
+  --color-rule-soft: #adadad;     /* 次要结构线 */
+
+  /* ── 暗色取值（集中一处，供下方两处映射复用）──────────────────────── */
+  --dark-bg-home: #17181b;
+  --dark-bg: #1c1e22;
+  --dark-text: #e9e7e0;
+  --dark-text-secondary: #a6a49e;
+  --dark-rule: #e4e2da;
+  --dark-rule-soft: #5c5f66;
+  --dark-accent: #8fa6ff;
+  --dark-accent-hover: #b6c4ff;
+  --dark-blue-soft: #212a44;
+  --dark-shadow: rgba(0, 0, 0, 0.45);
+
+
+  /* ── 结构线粗细 ──────────────────────────────────────────────────── */
+  --border-header: 3px;       /* 页头底部 */
+  --border-section: 3px;      /* 主要区块分隔 */
+  --border-column: 2px;       /* 栏目标题分隔 */
+  --border-item: 1px;         /* 普通条目分隔 */
+  --border-divider: 1px;      /* 分栏纵向分隔 */
+  --border-sidebar: 2px;      /* 边栏主边框 */
+  --border-nav-active: 3px;   /* 当前导航项标记 */
+  --border-quote: 4px;        /* 块引用左侧 */
+
+  /* ── 间距刻度（4px 基数）────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 56px;
+  --space-12: 64px;
+  --space-13: 80px;
+  --space-14: 96px;
+
+  /* ── 全站通用排版 ────────────────────────────────────────────────── */
+  --type-body-size: 16px;
+  --type-body-lh: 1.6;
+  --type-small-size: 14px;
+  --type-small-lh: 1.6;
+  --type-tracking-ui: 0.02em;     /* 中文界面标签 */
+  --type-tracking-caps: 0.08em;   /* 拉丁大写 */
+  --type-weight-regular: 400;
+  --type-weight-medium: 500;
+  --type-weight-semibold: 600;
+  --type-weight-bold: 700;
+  --type-weight-black: 900;
+
+  /* ── 首页布局 ────────────────────────────────────────────────────── */
+  --home-max-width: 1280px;
+  --home-gutter: 32px;
+  --home-gutter-narrow: 20px;
+  --home-intro-columns: minmax(0, 1fr) minmax(0, 2fr);
+  --home-index-columns: minmax(0, 65fr) minmax(0, 35fr);
+  --home-gap-column: 44px;
+  --home-gap-section: 56px;
+  --home-entry-padding: 22px;
+  --home-sidebar-gap: 28px;
+  --home-sidebar-padding: 22px;
+
+  /* ── 首页排版 ────────────────────────────────────────────────────── */
+  --home-brand-size: 30px;
+  --home-brand-lh: 1.3;
+  --home-issue-size: 14px;
+  --home-nav-size: 16px;
+  --home-nav-lh: 1.5;
+  --home-display-size: clamp(32px, 1.6rem + 4.4vw, 80px);
+  --home-display-lh: 1.15;
+  --home-display-tracking: -0.01em;
+  --home-lede-size: 22px;
+  --home-lede-lh: 1.8;
+  --home-meta-title-size: 16px;
+  --home-label-size: 15px;
+  --home-label-lh: 1.6;
+  --home-value-size: 16px;
+  --home-index-title-size: 20px;
+  --home-index-title-lh: 1.4;
+  --home-column-title-size: 18px;
+  --home-column-title-lh: 1.5;
+  --home-count-size: 15px;
+  --home-sort-size: 15px;
+  --home-entry-title-size: 24px;
+  --home-entry-title-lh: 1.4;
+  --home-entry-summary-size: 17px;
+  --home-entry-summary-lh: 1.7;
+  --home-entry-no-size: 18px;
+  --home-entry-cat-size: 15px;
+  --home-entry-date-size: 15px;
+  --home-side-title-size: 18px;
+  --home-side-item-size: 16px;
+  --home-side-item-lh: 1.5;
+  --home-side-text-size: 16px;
+  --home-side-text-lh: 1.6;
+  --home-note-size: 14px;
+  --home-note-lh: 1.6;
+  --home-endmark-size: 16px;
+  --home-footer-text-size: 14px;
+
+  /* ── 文章阅读器 ──────────────────────────────────────────────────── */
+  --reader-max-width: 760px;          /* 标准；由 html[data-reader-width] 覆盖 */
+  --reader-gutter: 32px;
+  --reader-gutter-narrow: 22px;
+  --reader-body-size: 18px;           /* 由 js/reader.js 调整 */
+  --reader-body-lh: 1.95;
+  --reader-body-tracking: 0.02em;
+  --reader-para-gap: 1.2em;
+  --reader-title-size: 42px;
+  --reader-title-lh: 1.25;
+  --reader-subtitle-size: 24px;
+  --reader-subtitle-lh: 1.5;
+  --reader-h2-size: 28px;
+  --reader-h3-size: 22px;
+  --reader-heading-lh: 1.35;
+  --reader-h2-gap-top: 2em;
+  --reader-h2-gap-bottom: 0.8em;
+  --reader-meta-size: 15px;
+  --reader-footnote-size: 15px;
+  --reader-caption-size: 14px;
+  --reader-code-size: 15px;
+  --reader-top-space: 40px;
+  --reader-bottom-space: 80px;
+  --reader-font: var(--font-serif);
+
+  /* 阅读主题（默认纸张）——由 html[data-reader-theme] 切换 */
+  --reader-bg: #f5f2e9;
+  --reader-text: #262623;
+  --reader-text-secondary: #706c62;
+  --reader-link: #002fa7;
+  --reader-accent-bg: #e6eaf4;
+  --reader-rule: #34342c;
+}
+
+/* ── 阅读宽度模式 ──────────────────────────────────────────────── */
+html[data-reader-width="narrow"] {
+  --reader-max-width: 620px;
+}
+
+html[data-reader-width="standard"] {
+  --reader-max-width: 760px;
+}
+
+html[data-reader-width="wide"] {
+  --reader-max-width: 920px;
+}
+
+/* ── 阅读字体模式 ──────────────────────────────────────────────── */
+html[data-reader-font="serif"] {
+  --reader-font: var(--font-serif);
+}
+
+html[data-reader-font="sans"] {
+  --reader-font: var(--font-sans);
+}
+
+/* ── 阅读主题 ──────────────────────────────────────────────────── */
+html[data-reader-theme="light"] {
+  --reader-bg: #ffffff;
+  --reader-text: #191919;
+  --reader-text-secondary: #666666;
+  --reader-link: #002fa7;
+  --reader-accent-bg: #e8edfa;
+  --reader-rule: #202020;
+}
+
+html[data-reader-theme="paper"] {
+  --reader-bg: #f5f2e9;
+  --reader-text: #262623;
+  --reader-text-secondary: #706c62;
+  --reader-link: #002fa7;
+  --reader-accent-bg: #e6eaf4;
+  --reader-rule: #34342c;
+}
+
+html[data-reader-theme="dark"] {
+  --reader-bg: #202220;
+  --reader-text: #deddd5;
+  --reader-text-secondary: #aaa9a1;
+  --reader-link: #8da8ff;
+  --reader-accent-bg: #29354d;
+  --reader-rule: #777970;
+}
+
+/* ── 暗色模式 ────────────────────────────────────────────────────────
+   由 js/theme.js 在 <html> 上设置 data-theme；未设置时（无 JS）跟随系统。
+   两处映射都指向上面同一组 --dark-* 取值，改值只需改一处。 */
+html[data-theme="dark"] {
+  --color-bg-home: var(--dark-bg-home);
+  --color-bg: var(--dark-bg);
+  --color-text: var(--dark-text);
+  --color-text-secondary: var(--dark-text-secondary);
+  --color-rule: var(--dark-rule);
+  --color-rule-soft: var(--dark-rule-soft);
+  --color-accent: var(--dark-accent);
+  --color-accent-hover: var(--dark-accent-hover);
+  --color-blue-soft: var(--dark-blue-soft);
+  --color-shadow: var(--dark-shadow);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --color-bg-home: var(--dark-bg-home);
+    --color-bg: var(--dark-bg);
+    --color-text: var(--dark-text);
+    --color-text-secondary: var(--dark-text-secondary);
+    --color-rule: var(--dark-rule);
+    --color-rule-soft: var(--dark-rule-soft);
+    --color-accent: var(--dark-accent);
+    --color-accent-hover: var(--dark-accent-hover);
+    --color-blue-soft: var(--dark-blue-soft);
+    --color-shadow: var(--dark-shadow);
+  }
+}

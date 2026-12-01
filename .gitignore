@@ -28,9 +28,11 @@ __pycache__/
 *.py[cod]
 .pycache/
 
-# ---- 依赖与构建产物（当前无构建流程，命中时应视为误提交） ----
-node_modules/
+# ---- 依赖与构建产物 ----
+# dist/ 由 python scripts/build.py 生成，不纳入版本管理（见 docs/DEVELOPMENT.md）
 dist/
+.build-tmp/
+node_modules/
 build/
 .parcel-cache/
 .cache/

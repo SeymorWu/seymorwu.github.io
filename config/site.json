@@ -1,0 +1,209 @@
+{
+  "site": {
+    "lang": "zh-CN",
+    "name": "野猫 · 半桶水杂谈",
+    "subtitle": "文章 · 评论 · 项目",
+    "issue": "NO. 10",
+    "year": "2026",
+    "description": "个人网站：评论文章、文学创作与技术项目的公开索引",
+    "author": "",
+    "themes": {
+      "paper": "#F5F2E9"
+    },
+    "themeToggle": {
+      "label": "切换日间 / 夜间模式",
+      "dark": "夜间",
+      "light": "日间",
+      "title": "切换日间 / 夜间模式"
+    }
+  },
+  "nav": [
+    {
+      "key": "home",
+      "label": "主页",
+      "href": "index.html"
+    },
+    {
+      "key": "essays",
+      "label": "文章",
+      "href": "#",
+      "pending": true
+    },
+    {
+      "key": "works",
+      "label": "作品",
+      "href": "#",
+      "pending": true
+    },
+    {
+      "key": "projects",
+      "label": "项目",
+      "href": "#",
+      "pending": true
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "href": "pages/about.html"
+    }
+  ],
+  "footer": {
+    "copyright": "© {year} SeymorWu。除特别标注外，本站文字内容为原创。",
+    "columns": [
+      {
+        "label": "链接",
+        "links": [
+          {
+            "label": "内容索引",
+            "href": "index.html#home-index-title"
+          },
+          {
+            "label": "关于本站",
+            "href": "pages/about.html"
+          },
+          {
+            "label": "示例文章",
+            "href": "pages/articles/sample-article.html"
+          }
+        ]
+      },
+      {
+        "label": "Colophon",
+        "links": [
+          {
+            "label": "版本",
+            "text": "v1.3"
+          },
+          {
+            "label": "字体",
+            "text": "思源宋体 · 思源黑体"
+          },
+          {
+            "label": "构建",
+            "text": "Python + Jinja2 静态生成"
+          }
+        ]
+      }
+    ],
+    "social": [
+      {
+        "label": "我的GitHub主页",
+        "href": "https://github.com/seymorwu",
+        "external": true
+      },
+      {
+        "label": "微信公众号",
+        "href": "#",
+        "pending": true
+      },
+      {
+        "label": "我们的B站主页",
+        "href": "https://space.bilibili.com/360568282",
+        "external": true
+      }
+    ]
+  },
+  "article": {
+    "default_end_mark": "End of Article"
+  },
+  "home": {
+    "end_mark": "End of Index",
+    "kicker": "公开台本 · 长期更新",
+    "facts": [
+      {
+        "label": "栏目",
+        "value": "文章 · 评论 · 项目"
+      },
+      {
+        "label": "更新",
+        "value": "不定期"
+      },
+      {
+        "label": "最近更新",
+        "value": "2026-12-01"
+      }
+    ],
+    "title_lines": [
+      {
+        "text": "认真创作"
+      },
+      {
+        "text": "尽兴批评"
+      },
+      {
+        "text": "我们不介意把事情"
+      },
+      {
+        "accent": "搞复杂"
+      }
+    ],
+    "lede": "以[万字解析]为代表的“半桶水杂谈”，是一档不太懂得长话短说的评论系列。我们关心亚文化社区事件及其背后的种种问题，重视事实、论证与创作实践，也欢迎不同意见。这里收录系列的完整台本，视频之外的评论、调查，以及一些不便在其他平台完整呈现的文字。",
+    "index_heading": "页面索引 / Index",
+    "after_content": "",
+    "index_column_title": "文章与评论",
+    "sidebar": [
+      {
+        "key": "projects",
+        "title": "技术项目",
+        "kind": "projects",
+        "items": [
+          {
+            "title": "DAYKEEP：个人事物主动提醒",
+            "category": "工具",
+            "date": "2026-12"
+          },
+          {
+            "title": "本站仓库：个人存档与评论网站",
+            "href": "https://github.com/SeymorWu/seymorwu.github.io",
+            "category": "实验",
+            "date": "2026-11"
+          }
+        ]
+      },
+      {
+        "key": "updates",
+        "title": "更新记录",
+        "kind": "updates",
+        "items": [
+          {
+            "date": "2026-12-01",
+            "text": "站点结构与索引上线"
+          },
+          {
+            "date": "2026-11-24",
+            "text": "阅读器与排版规范定稿"
+          },
+          {
+            "date": "2026-11-10",
+            "text": "字体与配色系统更新"
+          }
+        ]
+      },
+      {
+        "key": "taxonomy",
+        "title": "分类索引",
+        "kind": "taxonomy"
+      }
+    ],
+    "recent": {
+      "title": "最近作品",
+      "links": [
+        {
+          "label": "占位：系列视频 EP.01",
+          "meta": "视频 · 2026-12",
+          "href": ""
+        },
+        {
+          "label": "占位：相关长文（上）",
+          "meta": "文章 · 2026-11",
+          "href": ""
+        },
+        {
+          "label": "占位：直播回放",
+          "meta": "视频 · 2026-10",
+          "href": ""
+        }
+      ]
+    }
+  }
+}

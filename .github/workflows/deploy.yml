@@ -1,0 +1,77 @@
+name: Build and deploy site
+
+# 触发：main 分支有新提交时自动构建并部署；也支持在 Actions 页面手动触发。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 只允许一个部署在跑，新的提交取消进行中的旧构建
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Build site
+        run: python scripts/build.py
+
+      # 构建结果自检：缺少关键产物直接失败，避免部署不完整站点
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          test -f dist/index.html            || { echo "缺少 dist/index.html"; exit 1; }
+          test -f dist/pages/about.html      || { echo "缺少 dist/pages/about.html"; exit 1; }
+          test -f dist/css/style.css         || { echo "缺少 dist/css/style.css"; exit 1; }
+          test -f dist/js/reader.js          || { echo "缺少 dist/js/reader.js"; exit 1; }
+          test -f dist/.nojekyll             || { echo "缺少 dist/.nojekyll"; exit 1; }
+          articles=$(find dist/pages/articles -name '*.html' | wc -l)
+          echo "生成文章页：${articles} 个"
+          grep -q 'site-header' dist/index.html   || { echo "版头缺失"; exit 1; }
+          grep -q 'site-footer' dist/index.html   || { echo "版底缺失"; exit 1; }
+          grep -q 'site-nav__link' dist/pages/about.html || { echo "导航缺失"; exit 1; }
+          if grep -rq 'href="/' dist --include='*.html'; then echo "存在绝对路径引用"; exit 1; fi
+          echo "构建结果校验通过"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build          # 构建失败时不会部署
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

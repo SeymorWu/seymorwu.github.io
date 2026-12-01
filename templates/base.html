@@ -1,0 +1,61 @@
+{#-
+  base.html — 全站基础模板
+  所有页面通过 {% extends "base.html" %} 继承，只覆盖块内容。
+  可用变量（由 scripts/build.py 注入）：
+    site      config/site.json 的 site 段
+    nav       导航数组
+    footer    页脚配置
+    home      首页文案（仅首页模板使用）
+    rel       当前页面到站点根的相对前缀（""、"../"、"../../"）
+    url(href) 把站点根相对地址转换为当前页面可用的相对地址
+    page      当前页元数据：title / description / active / body_class / end_mark
+-#}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}"{% block html_attrs %}{% endblock %}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+  <title>{% block title %}{{ site.name }}{% endblock %}</title>
+  {%- if page.theme_toggle %}
+  <script>
+    /* 首屏主题引导：在样式表生效前套用已保存的明暗选择 */
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("yg.theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (error) { /* 读取失败时跟随系统 */ }
+    })();
+  </script>
+  {%- endif %}
+  {% block head_pre_css %}{% endblock %}
+  <link rel="icon" href="{{ rel }}assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ rel }}css/reset.css">
+  <link rel="stylesheet" href="{{ rel }}css/variables.css">
+  <link rel="stylesheet" href="{{ rel }}css/typography.css">
+  <link rel="stylesheet" href="{{ rel }}css/style.css">
+  {% block head_extra %}{% endblock %}
+  {% block head_reader_css %}{% endblock %}
+</head>
+<body class="{{ page.body_class }}">
+  <a class="skip-link" href="#main">{% block skip_label %}跳到主要内容{% endblock %}</a>
+
+  {% include "partials/header.html" %}
+
+  {% block main %}{% endblock %}
+
+  {% include "partials/footer.html" %}
+
+  {% block scripts %}
+  <script src="{{ rel }}js/main.js" defer></script>
+  {%- if page.home_panel %}
+  <script src="{{ rel }}js/home-panel.js" defer></script>
+  {%- endif %}
+  {%- if page.theme_toggle %}
+  <script src="{{ rel }}js/theme.js" defer></script>
+  {%- endif %}
+  {% endblock %}
+</body>
+</html>

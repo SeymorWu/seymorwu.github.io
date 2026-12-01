@@ -1,0 +1,40 @@
+﻿{#-
+  partials/footer.html — 全站版底
+  内容全部来自 config/site.json（footer.copyright / footer.columns / footer.social）
+  与页面的 page.end_mark（首页 End of Index、文章页 End of Article）。
+-#}
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <p class="site-footer__mark">{{ page.end_mark }}</p>
+      <p class="site-footer__text">{{ footer.copyright | replace('{year}', site.year) }}</p>
+      {%- if footer.social %}
+      <p class="site-footer__social">
+        {%- for item in footer.social %}
+        {%- if item.get('pending') %}
+        <span class="site-footer__link site-footer__link--pending" aria-disabled="true">{{ item.label }}</span>
+        {%- else %}
+        <a class="site-footer__link" href="{{ url(item.href) }}"{% if item.get('external') %} rel="noopener"{% endif %}>{{ item.label }}</a>
+        {%- endif %}
+        {%- if not loop.last %}<span class="site-footer__sep" aria-hidden="true">·</span>{% endif %}
+        {%- endfor %}
+      </p>
+      {%- endif %}
+    </div>
+
+    {%- for column in footer.columns %}
+    <div class="site-footer__col">
+      <p class="site-footer__label">{{ column.label }}</p>
+      {%- for item in column.links %}
+      <p>
+        {%- if item.get('href') %}
+        <a class="site-footer__link" href="{{ url(item.href) }}">{{ item.label }}</a>
+        {%- else %}
+        <span class="site-footer__text">{{ item.label }}：{{ item.text }}</span>
+        {%- endif %}
+      </p>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+</footer>

@@ -1,0 +1,44 @@
+{#-
+  partials/header.html — 全站版头
+  内容全部来自 config/site.json（site.name / site.issue / nav）。
+  当前导航项由 page.active 决定，加 aria-current="page"。
+-#}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <p class="site-brand">
+      <a class="site-brand__mark" href="{{ url('index.html') }}">{{ site.name }}</a>
+      <span class="site-brand__issue">{{ site.issue }} · {{ site.year }}</span>
+    </p>
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="site-nav__list">
+        {%- for item in nav %}
+        <li>
+          {%- if item.get('pending') %}
+          <a class="site-nav__link site-nav__link--pending" href="#" aria-disabled="true" title="页面待创建">{{ item.label }}</a>
+          {%- else %}
+          <a class="site-nav__link" href="{{ url(item.href) }}"{% if page.active == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- if page.theme_toggle %}
+    <div class="site-header__tools">
+      <button class="theme-switch" id="theme-toggle" type="button" aria-pressed="false"
+              aria-label="{{ site.themeToggle.label }}" data-theme-toggle
+              title="{{ site.themeToggle.title }}">
+        <span class="theme-switch__track" aria-hidden="true">
+          <span class="theme-switch__knob">
+            <span class="theme-switch__icon theme-switch__icon--sun">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M6.2 6.2l1.5 1.5M16.3 16.3l1.5 1.5M17.8 6.2l-1.5 1.5M7.7 16.3l-1.5 1.5"/></svg>
+            </span>
+            <span class="theme-switch__icon theme-switch__icon--moon">
+              <svg viewBox="0 0 24 24"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
+            </span>
+          </span>
+        </span>
+      </button>
+    </div>
+    {%- endif %}
+  </div>
+</header>

@@ -1,0 +1,18 @@
+{#-
+  partials/reader-bootstrap.html — 首屏阅读偏好引导
+  必须在样式表之前执行，避免主题闪烁。
+-#}
+<script>
+  (function () {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem("yg.reader") || "{}");
+      var root = document.documentElement;
+      if (saved.theme) { root.setAttribute("data-reader-theme", saved.theme); }
+      if (saved.width) { root.setAttribute("data-reader-width", saved.width); }
+      if (saved.font) { root.setAttribute("data-reader-font", saved.font); }
+      if (typeof saved.size === "number") {
+        root.style.setProperty("--reader-body-size", saved.size + "px");
+      }
+    } catch (error) { /* 读取失败时使用默认主题 */ }
+  })();
+</script>

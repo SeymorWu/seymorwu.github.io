@@ -1,77 +1,80 @@
 # 个人网站
 
-基于原生 HTML5 / CSS3 / JavaScript 构建的个人静态网站，面向 GitHub Pages 部署。
+面向 GitHub Pages 的个人静态网站：文章、文学创作、评论与技术项目的长期归档。
 
-当前为**工程初始化阶段**：已完成目录结构、最小可运行页面、基础样式变量、交互入口与工程文档。视觉风格、页面清单与正式内容尚待确定。
+视觉：International Typographic Style + Editorial Design + Archival Design + Color Blocking，品牌色克莱因蓝 `#002FA7`，字体为自托管的思源宋体（阅读）与思源黑体（界面）。
 
-## 项目结构
+**内容驱动 + 自动发布**：文章是 `content/` 下的源文件，构建脚本生成页面、首页索引与分类统计；推送 `main` 后由 GitHub Actions 自动构建并部署。
 
-```
-personal-website/
-├── index.html            首页
-├── pages/
-│   └── about.html        关于页面（占位）
-├── css/
-│   ├── reset.css         浏览器默认样式重置
-│   └── style.css         全局样式与设计变量
-├── js/
-│   └── main.js           全局交互逻辑入口
-├── assets/
-│   ├── images/           图片资源
-│   ├── icons/            图标资源
-│   ├── fonts/            字体文件
-│   └── media/            音视频资源
-├── docs/
-│   └── DEVELOPMENT.md    开发、预览与部署说明
-├── .nojekyll             禁用 GitHub Pages 的 Jekyll 构建
-├── .gitignore
-├── AGENTS.md             后续 AI Agent 开发约束
-└── README.md
-```
-
-## 技术特性
-
-- 原生技术栈，零框架、零第三方依赖、无构建步骤。
-- 资源全部使用相对路径引用，兼容 GitHub Pages 子路径部署。
-- CSS 自定义变量集中管理颜色、字体、间距等设计属性。
-- 响应式基线（移动端 viewport、流式布局、`prefers-reduced-motion` 支持）。
-- 基础无障碍处理：跳转链接、语义化结构、`aria-current` 导航标记。
-
-## 本地启动
-
-在项目根目录执行：
-
-```powershell
-python -m http.server 8000
-```
-
-然后访问：
-
-- 首页：<http://localhost:8000/>
-- 关于页：<http://localhost:8000/pages/about.html>
-
-按 `Ctrl + C` 停止服务。端口占用时可替换为其他端口，例如 `python -m http.server 8080`。
-
-## 部署
-
-1. 推送代码至 GitHub 仓库（需所有者授权）。
-2. 仓库 `Settings` → `Pages` → `Source` 选择 `Deploy from a branch`。
-3. 分支选择 `main`，目录选择 `/ (root)`，保存。
-4. 站点地址：`https://<用户名>.github.io/<仓库名>/`。
-
-工程根目录的 `.nojekyll` 文件已禁用 Jekyll 处理。详细说明见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
-
-## 开发约定
-
-- 不引入框架、CSS 库、构建工具与外部 CDN 资源。
-- 新页面放入 `pages/`，引用上级资源使用 `../` 前缀。
-- 设计属性统一写入 `css/style.css` 的 `:root` 变量。
-- 交互逻辑集中在 `js/main.js`，以 `defer` 引入。
-- 完整规范见 [AGENTS.md](AGENTS.md)。
-
-## 阶段状态
+## 当前状态
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | Phase 0 | 工程初始化 | 已完成 |
-| 后续阶段 | 视觉风格、页面扩充、交互开发 | 待用户下达 |
+| Phase 1 | 视觉系统与首页 | 已完成 |
+| Phase 1.2 | 克莱因蓝视觉体系 + 文章阅读器 | 已完成 |
+| Phase 1.3 | 公共模板化（Jinja2 + `config/site.json` + `dist/`） | 已完成 |
+| Phase 1.3+ | 内容驱动的文章发布、自动索引、Actions 自动部署 | 已完成 |
+| 后续 | Markdown 转换、Essays / Works / Projects 页面、真实内容 | 待用户下达 |
+
+## 结构
+
+```
+personal-website/
+├── content/articles/            文章源文件（front matter + HTML 正文），_template.html 为新文模板
+├── templates/                   base.html · article.html · partials/ · pages/
+├── config/site.json             全站公共内容（站名、期号、导航、页脚、版权、社交、Colophon、首页文案）
+├── css/ js/ assets/             样式、脚本、字体与素材
+├── scripts/build.py             构建：模板 + 文章 → dist
+├── scripts/preview.py           一键构建 + 本地预览
+├── dist/                        生成结果（.gitignore）
+├── .github/workflows/deploy.yml Actions 构建与部署
+└── docs/                        DESIGN.md · DEVELOPMENT.md
+```
+
+## 常用命令
+
+```powershell
+python -m pip install -r requirements.txt   # 首次
+python scripts/preview.py                   # 构建 + 预览 http://localhost:8000
+python scripts/preview.py --watch           # 预览 + 保存即自动重建
+python scripts/build.py                     # 只构建
+python scripts/preview.py --include-drafts  # 连同草稿预览
+```
+
+## 写一篇文章
+
+1. 复制 `content/articles/_template.html` → `content/articles/<slug>.html`；
+2. 填 front matter（`title` / `date` / `category` / `layout` / `summary` / `status`）与正文；
+3. 预览确认，把 `status` 改成 `published`，提交推送。
+
+首页索引、编号、栏目计数、分类统计、排序说明与阅读时间全部自动生成，无需改模板。
+
+## 改全站内容
+
+| 想改 | 改这个 |
+|---|---|
+| 站名、期号、导航、版权、页脚栏目、社交链接、Colophon | `config/site.json` |
+| 首页蓝色信息块、主标题、索引标题带、边栏区块 | `config/site.json` → `home` |
+| 版头/版底结构 | `templates/partials/header.html`、`footer.html` |
+| 文章页结构 | `templates/article.html` |
+| 颜色、字号、间距、线宽 | `css/variables.css` |
+| 生成的 HTML | 不要改 `dist/` |
+
+## 部署
+
+`.github/workflows/deploy.yml`：推送 `main` 或手动 `workflow_dispatch` → 安装依赖 → `scripts/build.py` → 校验产物 → 上传 `dist/` → 部署。构建失败不部署。
+
+首次需在仓库 `Settings → Pages → Source` 选择 **GitHub Actions**。
+
+## 文档
+
+- [docs/DESIGN.md](docs/DESIGN.md)：配色、结构线、字体、首页与阅读器参数。
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)：新增/修改文章、改公共内容、本地预览、正式发布、查看失败日志、首次部署设置。
+- [AGENTS.md](AGENTS.md)：后续 AI Agent 的开发约束。
+
+## 待补内容
+
+- Essays / Works / Projects 栏目页（导航中为占位）。
+- 真实文章替换现有占位内容；页脚 GitHub 地址（当前 `github.com/USERNAME`）。
+- Markdown 转换（可选的后续步骤，会作为 `scripts/` 内的独立阶段实现）。
