@@ -1,0 +1,242 @@
+/* ==========================================================================
+   style.css - 全局样式与设计变量
+   阶段说明：本文件只提供可运行的最小结构样式，并预留设计变量。
+   正式视觉风格（配色、字体、间距体系）留待后续阶段确定，勿在此阶段定型。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 设计变量（Design Tokens）
+   后续可直接修改此处统一调整全站表现，避免在规则中写死数值。
+   -------------------------------------------------------------------------- */
+:root {
+  /* 颜色 */
+  --color-text: #1a1a1a;
+  --color-text-muted: #5c5c5c;
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f5f5f5;
+  --color-border: #d9d9d9;
+  --color-link: #0b57d0;
+  --color-link-hover: #083f99;
+  --color-focus: #0b57d0;
+
+  /* 字体 */
+  --font-family-base: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei",
+    "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Consolas, "Courier New",
+    monospace;
+  --font-size-base: 16px;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --line-height-base: 1.75;
+  --line-height-heading: 1.3;
+  --font-weight-normal: 400;
+  --font-weight-bold: 600;
+
+  /* 间距 */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 2rem;
+  --space-md: 3rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  /* 布局 */
+  --layout-max-width: 72rem;
+  --layout-padding-inline: 1.25rem;
+
+  /* 其他 */
+  --radius-sm: 4px;
+  --transition-base: 150ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. 基础排版
+   -------------------------------------------------------------------------- */
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--line-height-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+p {
+  max-width: 68ch;
+}
+
+a {
+  color: var(--color-link);
+  transition: color var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline-color: var(--color-focus);
+}
+
+code {
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.35em;
+}
+
+/* --------------------------------------------------------------------------
+   3. 布局工具
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-padding-inline);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip-link:focus {
+  left: var(--space-2xs);
+  top: var(--space-2xs);
+  z-index: 10;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: var(--space-3xs) var(--space-2xs);
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   4. 站点结构：页头 / 导航 / 主体 / 页脚
+   -------------------------------------------------------------------------- */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+  padding-block: var(--space-xs);
+}
+
+.site-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+.site-title a {
+  color: inherit;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding: var(--space-3xs) 0;
+}
+
+.site-nav__link[aria-current="page"] {
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-main {
+  flex: 1 1 auto;
+  padding-block: var(--space-md);
+}
+
+.section + .section {
+  margin-top: var(--space-sm);
+}
+
+.section__title {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-2xs);
+}
+
+.section__text + .section__text {
+  margin-top: var(--space-2xs);
+}
+
+.plain-list {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-left: 1.25em;
+  list-style: disc outside;
+  max-width: 68ch;
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.site-footer__text {
+  padding-block: var(--space-xs);
+}
+
+/* --------------------------------------------------------------------------
+   5. 响应式基线（断点值固定，视觉风格后续再定）
+   -------------------------------------------------------------------------- */
+@media (min-width: 48em) {
+  :root {
+    --layout-padding-inline: 2rem;
+  }
+
+  .section__title {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

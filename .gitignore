@@ -1,0 +1,49 @@
+# ---- 操作系统 / 编辑器缓存 ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.code-workspace
+
+# ---- 临时文件与日志 ----
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.rej
+~$*
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Python 本地预览缓存 ----
+__pycache__/
+*.py[cod]
+.pycache/
+
+# ---- 依赖与构建产物（当前无构建流程，命中时应视为误提交） ----
+node_modules/
+dist/
+build/
+.parcel-cache/
+.cache/
+.vite/
+
+# ---- 部署与本地环境 ----
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+CNAME.local
+
+# ---- 其他 ----
+*.blend1
+*.zip
