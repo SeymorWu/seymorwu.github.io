@@ -6,7 +6,7 @@
 -#}
 {% extends "base.html" %}
 
-{% block html_attrs %} data-reader-theme="paper" data-reader-width="standard" data-reader-font="serif"{% endblock %}
+{% block html_attrs %} data-reader-theme="paper" data-reader-width="standard" data-reader-font="serif" data-reader-weight="normal"{% endblock %}
 
 {% block title %}{{ article.title }} | {{ site.name }}{% endblock %}
 
@@ -29,54 +29,78 @@
 {% block skip_label %}跳到正文{% endblock %}
 
 {% block main %}
+{#- 移动端版头下沿的阅读进度条（2px），位置由 --site-header-h 对齐 -#}
+<div class="reader-progress" aria-hidden="true">
+  <span class="reader-progress__fill" data-progress-fill></span>
+</div>
+
 <main id="main" class="reader">
-  <div class="reader__column">
+  <div class="reader-layout">
+    {#- 左侧分享栏：宽度不足时由 CSS 收起，分享改由正文内的横排工具条承担 -#}
+    <aside class="reader-rail reader-rail--share" aria-label="分享与收藏">
+      <div class="reader-rail__sticky">
+        {% set share_variant = 'rail' %}{% include "partials/share-tools.html" %}
+      </div>
+    </aside>
 
-    <div class="reader__bar">
-      <a class="reader__back" href="{{ url('index.html') }}#home-index-title">← 返回文章索引</a>
-      <button class="reader__toggle" id="reader-toggle" type="button" aria-expanded="false" aria-controls="reader-panel">
-        阅读设置
-      </button>
-    </div>
+    <div class="reader__column">
 
-    {% include "partials/reader-panel.html" %}
-
-    <article class="article">
-      <header class="article__header">
-        <p class="article__kicker">
-          <span class="article__cat">{{ article.category }}</span>
-          {%- if article.number %}
-          <span class="article__no">No. {{ "%02d"|format(article.number) }}</span>
-          {%- else %}
-          <span class="article__no">{{ article.status_label }}</span>
-          {%- endif %}
-        </p>
-        <h1 class="article__title">{{ article.title }}</h1>
-        {%- if article.subtitle %}
-        <p class="article__subtitle">{{ article.subtitle }}</p>
-        {%- endif %}
-        <ul class="article__meta">
-          {%- if article.author %}
-          <li>作者 <strong>{{ article.author }}</strong></li>
-          {%- endif %}
-          <li>发布 <time datetime="{{ article.date }}">{{ article.date }}</time></li>
-          {%- if article.updated %}
-          <li>更新 <time datetime="{{ article.updated }}">{{ article.updated }}</time></li>
-          {%- endif %}
-          <li>阅读 约 {{ article.reading_minutes }} 分钟</li>
-        </ul>
-        <hr class="article__rule">
-      </header>
-
-      <div class="article__body article__body--{{ article.layout }}">
-        {{ article.body | safe }}
+      <div class="reader__bar">
+        <a class="reader__back" href="{{ url('index.html') }}#home-index-title">← 返回文章索引</a>
+        <button class="reader__toggle" id="reader-toggle" type="button" aria-expanded="false" aria-controls="reader-panel">
+          阅读设置
+        </button>
       </div>
 
-      <footer class="article__footer">
-        <p class="article__end">End</p>
-        <a class="article__back-link" href="{{ url('index.html') }}#home-index-title">返回文章索引</a>
-      </footer>
-    </article>
+      {% include "partials/reader-panel.html" %}
+
+      <article class="article">
+        <header class="article__header">
+          <p class="article__kicker">
+            <span class="article__cat">{{ article.category }}</span>
+            {%- if article.number %}
+            <span class="article__no">No. {{ "%02d"|format(article.number) }}</span>
+            {%- else %}
+            <span class="article__no">{{ article.status_label }}</span>
+            {%- endif %}
+          </p>
+          <h1 class="article__title">{{ article.title }}</h1>
+          {%- if article.subtitle %}
+          <p class="article__subtitle">{{ article.subtitle }}</p>
+          {%- endif %}
+          <ul class="article__meta">
+            {%- if article.author %}
+            <li>作者 <strong>{{ article.author }}</strong></li>
+            {%- endif %}
+            <li>发布 <time datetime="{{ article.date }}">{{ article.date }}</time></li>
+            {%- if article.updated %}
+            <li>更新 <time datetime="{{ article.updated }}">{{ article.updated }}</time></li>
+            {%- endif %}
+            <li>阅读 约 {{ article.reading_minutes }} 分钟</li>
+          </ul>
+
+          {#- 移动端 / 窄栏：分享横排置于元信息下方、正文分隔线上方 -#}
+          {% set share_variant = 'inline' %}{% include "partials/share-tools.html" %}
+
+          <hr class="article__rule">
+        </header>
+
+        <div class="article__body article__body--{{ article.layout }}">
+          {{ article.body | safe }}
+        </div>
+
+        <footer class="article__footer">
+          <p class="article__end">End</p>
+          <a class="article__back-link" href="{{ url('index.html') }}#home-index-title">返回文章索引</a>
+        </footer>
+
+        {#- 文末再给一次分享入口 -#}
+        {% set share_variant = 'end' %}{% include "partials/share-tools.html" %}
+      </article>
+    </div>
+
+    {#- 右侧目录 + 移动端浮动入口与抽屉 -#}
+    {% include "partials/reader-toc.html" %}
   </div>
 </main>
 {% endblock %}
@@ -84,4 +108,5 @@
 {% block scripts %}
   <script src="{{ rel }}js/main.js" defer></script>
   <script src="{{ rel }}js/reader.js" defer></script>
+  <script src="{{ rel }}js/reader-aux.js" defer></script>
 {% endblock %}

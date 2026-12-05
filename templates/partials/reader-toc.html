@@ -1,0 +1,50 @@
+{#-
+  partials/reader-toc.html — 文章目录
+  三部分：
+    1) 右侧常驻目录（宽度足够时由 CSS 显示）
+    2) 移动端右下的浮动入口
+    3) 移动端底部抽屉（含遮罩、关闭按钮、独立滚动）
+  目录条目与进度由 js/reader-aux.js 依据正文 h2 / h3 生成；无标题时整块隐藏。
+-#}
+<aside class="reader-rail reader-rail--toc" aria-label="文章目录">
+  <div class="reader-rail__sticky">
+    <nav class="toc" aria-labelledby="toc-title">
+      <p class="toc__title" id="toc-title">目录 <span class="toc__title-en">/ Contents</span></p>
+      <div class="toc__body">
+        <ol class="toc__list" data-toc-list="rail"></ol>
+      </div>
+      <div class="toc__foot">
+        <p class="toc__progress-text"><span data-progress-value>0</span>%</p>
+        <span class="toc__progress" aria-hidden="true"><span class="toc__progress-fill" data-progress-fill></span></span>
+      </div>
+    </nav>
+  </div>
+</aside>
+
+<button class="toc-fab" type="button" data-toc-open aria-expanded="false" aria-controls="toc-sheet" aria-label="打开文章目录">
+  <span class="toc-fab__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <path d="M4 6.5h16M4 12h16M4 17.5h10"/>
+    </svg>
+  </span>
+  <span class="toc-fab__text">目录</span>
+</button>
+
+<div class="toc-sheet" id="toc-sheet" hidden>
+  <div class="toc-sheet__backdrop" data-toc-close></div>
+  <div class="toc-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" tabindex="-1">
+    <div class="toc-sheet__head">
+      <p class="toc-sheet__title" id="toc-sheet-title">文章目录</p>
+      <button class="toc-sheet__close" type="button" data-toc-close aria-label="关闭目录">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div class="toc-sheet__body" data-toc-scroll>
+      <ol class="toc__list toc__list--sheet" data-toc-list="sheet"></ol>
+    </div>
+    <div class="toc-sheet__foot">
+      <span class="toc-sheet__percent">已读 <span data-progress-value>0</span>%</span>
+      <span class="toc__progress" aria-hidden="true"><span class="toc__progress-fill" data-progress-fill></span></span>
+    </div>
+  </div>
+</div>

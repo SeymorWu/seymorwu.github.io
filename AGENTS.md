@@ -61,7 +61,7 @@ content/articles/*.html  +  templates/  +  config/site.json  +  css/ js/ assets/
 - 结构线只用 1 / 2 / 3 / 4px；不使用阴影、渐变、玻璃拟态、发光。
 - 首页至少保留一处克莱因蓝实色构成；条目不做圆角卡片、不用胶囊按钮与装饰图标。
 - 允许小幅调整布局与字号，但必须同步更新 `docs/DESIGN.md` 第八节。
-- 不引入 Markdown 转换或其他 Python 依赖；如确需，先与用户确认，并作为独立步骤加入 `scripts/`。
+- 不引入其他 Python 依赖。Markdown 转换已按用户确认作为独立步骤实现于 `scripts/md2article.py`（纯标准库，不改 `requirements.txt`、不接入 `build.py`）；后续不要引入 markdown 类第三方库，也不要让 `build.py` 自动转换 `.md`。
 
 ## 七、安全与 Git 约束
 

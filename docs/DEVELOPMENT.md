@@ -81,6 +81,67 @@ status: published
 
 **首页索引、条目编号、栏目计数、分类统计、排序说明都由构建脚本自动生成**，不需要动 `templates/pages/index.html`。
 
+### 用 Markdown 写稿（可选）
+
+不想手写 HTML 时，可用 `scripts/md2article.py` 把结构化 Markdown 转成符合 `_template.html` 的文章源文件。**纯标准库实现，不新增依赖**；产物仍按上面的流程预览与发布。
+
+```powershell
+python scripts/md2article.py my-post.md                 # → content/articles/my-post.html
+python scripts/md2article.py my-post.md --stdout        # 只看结果，不写文件
+python scripts/md2article.py my-post.md --check         # 只转换并校验，不写文件
+python scripts/md2article.py my-post.md --force         # 覆盖已存在的目标文件
+python scripts/md2article.py my-post.md --import-images # 转存本地图片并改写路径
+python scripts/md2article.py my-post.md --category 技术 --summary "一句话摘要" --status draft
+```
+
+| 参数 | 作用 |
+|---|---|
+| `-o/--output` | 指定输出路径（仅单文件输入时可用） |
+| `--output-dir` | 自定义输出目录，默认 `content/articles/` |
+| `--slug` | 指定 slug；默认由输入文件名规范化（小写、连字符） |
+| `--title/--date/--category/--layout/--summary/--status/…` | 覆盖或补写 front matter 字段 |
+| `--force` | 覆盖已存在文件；默认拒绝覆盖，防误删既有文章 |
+| `--import-images` | 把本地图片转存到 `assets/images/` 并改写为站点路径（默认关闭，见下方） |
+
+Markdown 文件可以自带同样的 front matter（`---` 包裹的 `key: value`），也可以不带——此时用命令行参数补齐，缺必需字段会直接报错。默认值：`status=draft`、`layout=essay`、`date=当天`。转换产物包含 front matter + 语义 HTML 片段，可被 `build.py` 直接消费，**不需要也不应该**自动生成完整页面。
+
+**标题约定**：采用标准 Markdown 映射——Markdown 的 `#` 输出 `<h1>`、`##` 输出 `<h2>`、`###` 输出 `<h3>`（上限 h6）。同时文章主标题由 front matter 的 `title` 提供，由 `templates/article.html` 渲染为 `<h1 class="article__title">`。因此若正文用 `#` 写文章标题，页面会出现两个 h1（模板主标题 + 正文标题）——按写作习惯这是允许的，转换器不去重。可用的写法有两种：把标题只写进 front matter、正文从 `##` 起写章节；或正文用 `#` 写标题并同步填 `title`，接受两个 h1。
+
+**语义映射表**
+
+| Markdown | 输出 HTML | 说明 |
+|---|---|---|
+| `# 标题` | `<h1>` | 标准映射；页面可能与模板渲染的 `<h1 class="article__title">` 形成两个 h1，按写作习惯允许 |
+| `## 标题` / `### 标题` | `<h2>` / `<h3>` | 标准映射；阅读器为 h1/h2/h3 定义了样式，h4–h6 用浏览器默认样式 |
+| `**文字**` / `__文字__` | `<strong>` | 加粗 |
+| `*文字*` / `_文字_` | `<em>` | 语义强调；阅读器未给中文设置斜体样式 |
+| `` `code` `` | `<code>` | 行内代码 |
+| ` ```lang ` 围栏 | `<pre><code class="language-lang">` | 内容整体 HTML 转义，防止标签注入 |
+| `> 引用` | `<blockquote><p>…</p></blockquote>` | 多行合并为一段，内部仍解析行内语法 |
+| `- 项` / `1. 项` | `<ul>` / `<ol>` | 支持一级缩进子列表 |
+| `---` | `<hr>` | 章节分隔短线 |
+| `[文字](url "标题")` | `<a href="…">` | 外链自动加 `rel="noopener"` |
+| `![alt](src)` / `![alt](src "图注")` | `<figure><img …>` | `src` 可含空格（截图文件名常见）；独立成行时输出 figure，title 成为 `<figcaption>`；段落中的图片输出裸 `<img>`，title 为悬停提示 |
+| `:caption: …` / `:figcaption: …` | `<caption class="article__caption">` / `<figcaption>` | **必须写在图片或表格之前**（中间可空行） |
+| GFM 表格 | `.table-wrap > table` | 表头自动加 `scope="col"` |
+| `[^1]` + `[^1]: 内容` | `<sup class="footnote-ref">` + `.article__notes` | 双向锚点；同一脚注多次引用只生成一个 id |
+| `:::note` … `:::` | `<p class="article__note">` | 本站特有的说明段语法 |
+
+**注意事项**
+
+- 正文里的图片/链接写**站点根相对路径**（如 `assets/images/x.png`），`build.py` 会自动补 `../../`；不要手写 `../`。
+- **本地图片自动转存**：从 WPS/Word 粘贴的图片常写成 `file:///C:\...\wps1.jpg` 或 Windows 绝对路径，这类路径在网站上无法访问。加 `--import-images`（GUI 里勾选「转存本地图片到 assets/images/」）可自动复制图片到 `assets/images/` 并改写为站点路径。规则：
+  - 文件名用内容 SHA-256 前 16 位（`img-<摘要>.jpg`），相同图片只存一份；**重复执行不会重复写入**。
+  - 单图上限 10 MB；仅支持 png/jpg/jpeg/gif/webp/svg/bmp/avif；找不到文件或超限会汇总报错，且**不写入任何文件**。
+  - 外链、`assets/images/…` 已规范化路径、`./` 与 `../` 页面相对路径均跳过；围栏代码块内的图片语法不处理。
+  - 未加该参数时，`validate()` 会直接拦下 `file://` 与 Windows 绝对路径并提示用法。
+  - **路径可含空格**：Windows 截图名如 `屏幕截图 2026-08-17 155947.png` 能正确解析，配 `"图注"` 时空格不会被误当成图注分隔符。路径首尾的多余空格（如 `.png )`）会被自动忽略。
+  - `--check` / `--stdout` 只做校验与改写预览，不写文件。
+- **幂等**：产物内容与现有文件完全一致时跳过写入（不改时间戳、不视为冲突），因此重复执行安全。
+- 中文段落单换行直接连接、空行才分段（避免中文字词间出现空格）。
+- 转换器会提前执行 `build.py` 的关键校验：必需字段、`layout`/`status`/`date` 取值、slug 合法性、残留模板标记、绝对路径引用。
+- 不支持 CommonMark 的任务列表、定义列表、原始 HTML 块、多级引用嵌套；需要这些效果时用 `:::note` 或直接编辑生成的 HTML 源文件。
+
 ## 四、如何修改一篇文章
 
 - 直接改 `content/articles/<slug>.html` 的元信息或正文；`slug` 不变则 URL 不变。

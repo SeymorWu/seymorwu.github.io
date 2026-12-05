@@ -1,0 +1,81 @@
+---
+title: 把笔记写成文章
+subtitle:
+author:
+date: 2026-12-02
+updated:
+category: 随笔
+layout: essay
+summary: 从碎片笔记到可发布文章：一次完整的 Markdown 试跑。
+status: draft
+---
+
+<h2>为什么要把笔记写成文章</h2>
+
+<p>笔记是写给自己的，文章是写给别人的。把散落的碎片收拢成一篇能发布的东西，逼着我把含糊的说法讲清楚——这一步比记录本身更有价值。</p>
+
+<blockquote>
+  <p>写作不是把想好的东西写下来，而是借写作把东西想明白。</p>
+</blockquote>
+
+<h3>三条实在的好处</h3>
+
+<ul>
+  <li><strong>逼出逻辑漏洞</strong>：写到第二段才发现，原来的结论其实跳了一步。
+  <ul>
+    <li>这种漏洞在笔记里可以蒙混过关，在文章里不行。</li>
+  </ul></li>
+  <li>留下可复用的表述；下一次不必重新组织语言。</li>
+  <li>形成可检索的档案，而不是一堆找不到上下文的碎片。</li>
+</ul>
+
+<ol>
+  <li>先写完整段落，别急着排版。</li>
+  <li>再回头补标题和小节。</li>
+  <li>最后才处理<code>代码</code>、链接这些细节。</li>
+</ol>
+
+<h3>一个真实的例子</h3>
+
+<p>我把上周的调研笔记整理成表，才看出三种方案的差异其实集中在维护成本上：</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="article__caption">表 1　三种记录方式对照</caption>
+    <thead>
+      <tr><th scope="col">方式</th><th scope="col">上手成本</th><th scope="col">长期维护</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>纯文本笔记</td><td>低</td><td>高</td></tr>
+      <tr><td>结构化 Markdown</td><td>中</td><td>低</td></tr>
+      <tr><td>笔记软件</td><td>低</td><td>中</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>对应的转换逻辑其实很短：</p>
+
+<pre><code class="language-python">def convert(text: str) -&gt; str:
+    return text.strip()</code></pre>
+
+<p class="article__note">这里的重点是「先有结构，再有格式」。Markdown 的语义标签只是把结构显式写出来，不是额外的负担。</p>
+
+<h4>图也要有说明</h4>
+
+<figure>
+  <img src="assets/images/sample-figure.svg" alt="配图替代文本" loading="lazy">
+  <figcaption>图 1　配图示例</figcaption>
+</figure>
+
+<hr>
+
+<p>脚注放在最后，不打断正文节奏<sup class="footnote-ref"><a href="#fn1" id="ref1">1</a></sup>。</p>
+
+<p>更多细节见<a href="https://example.com/docs" rel="noopener">项目文档</a>，也可以直接看 <a href="https://example.com" rel="noopener">https://example.com</a>。</p>
+
+<div class="article__notes" role="doc-endnotes">
+  <h2 class="article__notes-title">脚注</h2>
+  <ol>
+    <li id="fn1">参考 <code>docs/DEVELOPMENT.md</code> 的「用 Markdown 写稿」一节。<a href="#ref1" aria-label="返回正文">↩</a></li>
+  </ol>
+</div>

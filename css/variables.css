@@ -23,6 +23,8 @@
   --font-display: "Source Han Sans SC Display", var(--font-sans);
   --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas,
     "Courier New", monospace;
+  /* 首页宣言区的编辑标注（EDITORIAL / 001、EMBRACE COMPLEXITY.） */
+  --font-editorial: "Kumbh Sans Web", "Kumbh Sans", var(--font-sans);
 
   /* ── 配色（克莱因蓝体系）────────────────────────────────────────── */
   --color-blue: #002fa7;          /* 品牌主色 */
@@ -30,6 +32,7 @@
   --color-blue-soft: #e8edfa;     /* 浅蓝辅助背景 */
   --color-blue-deep: #182444;     /* 深蓝区块 */
   --color-blue-on: #ffffff;       /* 蓝底上的文字 */
+  --color-on-blue-hover: #e8edfa; /* 蓝底上链接的悬停强调色（浅蓝，与 --color-blue-soft 同色） */
   --color-blue-rgb: 0, 47, 167;
   --color-accent: #002fa7;           /* 文字/链接/编号用的强调色（暗色下换成浅蓝） */
   --color-accent-hover: #002078;
@@ -62,6 +65,8 @@
   --dark-accent-hover: #b6c4ff;
   --dark-blue-soft: #212a44;
   --dark-shadow: rgba(0, 0, 0, 0.45);
+  --dark-deco-ink: #8fa6ff;       /* 暗色下宣言区装饰的线条色 */
+  --dark-deco-rgb: 143, 166, 255; /* 同上，供 rgba() 取通道值 */
 
 
   /* ── 结构线粗细 ──────────────────────────────────────────────────── */
@@ -148,10 +153,32 @@
   --home-side-item-lh: 1.5;
   --home-side-text-size: 16px;
   --home-side-text-lh: 1.6;
+  --home-preview-title-size: 18px;
+  --home-preview-title-lh: 1.5;
+  --home-preview-summary-size: 15px;
+  --home-preview-summary-lh: 1.7;
   --home-note-size: 14px;
   --home-note-lh: 1.6;
   --home-endmark-size: 16px;
   --home-footer-text-size: 14px;
+
+  /* ── 首页宣言区装饰层（排版网格 / 巨型星号 / 编辑标注）─────────────
+     只服务 .home-hero，不参与阅读；改这组值即可整体调节装饰强度。 */
+  --home-deco-ink: var(--color-blue);          /* 装饰图案主色 */
+  --home-deco-rgb: var(--color-blue-rgb);      /* 同上，供 rgba() 取通道值 */
+  --home-grid-size: 44px;                      /* 网格间距：32–48px */
+  --home-grid-width: 1px;                      /* 网格线宽：≤1px */
+  --home-grid-alpha: 0.07;                     /* 网格透明度：4%–8% */
+  --home-grid-line: rgba(var(--home-deco-rgb), var(--home-grid-alpha));
+  --home-asterisk-size: clamp(160px, 21vw, 288px); /* 星号边长：桌面 240–320px */
+  --home-asterisk-alpha: 0.09;                 /* 星号透明度：6%–12% */
+  --home-asterisk-top: 12px;                   /* 星号距宣言区顶部 */
+  --home-mark-size: 11px;                      /* 微型标注字号：10–12px */
+  --home-mark-tracking: 0.2em;                 /* 微型标注字距 */
+  --home-mark-color: rgba(var(--home-deco-rgb), 0.72);
+  --home-mark-rule: rgba(var(--home-deco-rgb), 0.42); /* 编辑标记虚线的颜色 */
+  --home-note-left: 52%;                       /* 第四行虚线起点（宣言列宽百分比） */
+  --home-note-offset: 0.06;                    /* 虚线距宣言区底部 = 字号 × 该值（对齐第四行字脚） */
 
   /* ── 文章阅读器 ──────────────────────────────────────────────────── */
   --reader-max-width: 760px;          /* 标准；由 html[data-reader-width] 覆盖 */
@@ -160,6 +187,8 @@
   --reader-body-size: 18px;           /* 由 js/reader.js 调整 */
   --reader-body-lh: 1.95;
   --reader-body-tracking: 0.02em;
+  --reader-weight: var(--type-weight-regular);   /* 正文字重；由 html[data-reader-weight] 覆盖 */
+  --reader-weight-heavy: var(--type-weight-bold); /* 「厚重」比常规加厚一档 */
   --reader-para-gap: 1.2em;
   --reader-title-size: 42px;
   --reader-title-lh: 1.25;
@@ -178,12 +207,22 @@
   --reader-bottom-space: 80px;
   --reader-font: var(--font-serif);
 
+  /* 三栏阅读：左右辅助栏（宽度 + 与正文的间距） */
+  --reader-rail-left: 72px;           /* 左侧分享栏：64–88px */
+  --reader-rail-right: 208px;         /* 右侧目录栏：200–240px */
+  --reader-rail-gap: 28px;            /* 栏与正文的间隙 */
+  --reader-rail-top: 28px;            /* sticky 栏距版头下沿的距离 */
+  --reader-toc-item-size: 13.5px;
+  --reader-toc-item-lh: 1.5;
+
   /* 阅读主题（默认纸张）——由 html[data-reader-theme] 切换 */
   --reader-bg: #f5f2e9;
   --reader-text: #262623;
   --reader-text-secondary: #706c62;
   --reader-link: #002fa7;
   --reader-accent-bg: #e6eaf4;
+  --reader-accent-solid: #002fa7;     /* 选中态实色（设置面板的分段按钮） */
+  --reader-accent-on: #ffffff;        /* 选中态实色上的文字 */
   --reader-rule: #34342c;
 }
 
@@ -198,6 +237,15 @@ html[data-reader-width="standard"] {
 
 html[data-reader-width="wide"] {
   --reader-max-width: 920px;
+}
+
+/* ── 阅读字重模式 ──────────────────────────────────────────────── */
+html[data-reader-weight="normal"] {
+  --reader-weight: var(--type-weight-regular);
+}
+
+html[data-reader-weight="heavy"] {
+  --reader-weight: var(--reader-weight-heavy);
 }
 
 /* ── 阅读字体模式 ──────────────────────────────────────────────── */
@@ -216,6 +264,8 @@ html[data-reader-theme="light"] {
   --reader-text-secondary: #666666;
   --reader-link: #002fa7;
   --reader-accent-bg: #e8edfa;
+  --reader-accent-solid: #002fa7;
+  --reader-accent-on: #ffffff;
   --reader-rule: #202020;
 }
 
@@ -225,6 +275,8 @@ html[data-reader-theme="paper"] {
   --reader-text-secondary: #706c62;
   --reader-link: #002fa7;
   --reader-accent-bg: #e6eaf4;
+  --reader-accent-solid: #002fa7;
+  --reader-accent-on: #ffffff;
   --reader-rule: #34342c;
 }
 
@@ -234,6 +286,9 @@ html[data-reader-theme="dark"] {
   --reader-text-secondary: #aaa9a1;
   --reader-link: #8da8ff;
   --reader-accent-bg: #29354d;
+  /* 夜间主题下选中态用浅蓝实色 + 深色文字（克莱因蓝在深底上对比不足） */
+  --reader-accent-solid: #8da8ff;
+  --reader-accent-on: #202220;
   --reader-rule: #777970;
 }
 
@@ -251,6 +306,13 @@ html[data-theme="dark"] {
   --color-accent-hover: var(--dark-accent-hover);
   --color-blue-soft: var(--dark-blue-soft);
   --color-shadow: var(--dark-shadow);
+  /* 装饰层：暗色底上不沿用亮色参数，改用浅蓝并整体提升一档不透明度 */
+  --home-deco-ink: var(--dark-deco-ink);
+  --home-deco-rgb: var(--dark-deco-rgb);
+  --home-grid-alpha: 0.075;
+  --home-asterisk-alpha: 0.12;
+  --home-mark-color: rgba(var(--home-deco-rgb), 0.8);
+  --home-mark-rule: rgba(var(--home-deco-rgb), 0.5);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -265,5 +327,11 @@ html[data-theme="dark"] {
     --color-accent-hover: var(--dark-accent-hover);
     --color-blue-soft: var(--dark-blue-soft);
     --color-shadow: var(--dark-shadow);
+    --home-deco-ink: var(--dark-deco-ink);
+    --home-deco-rgb: var(--dark-deco-rgb);
+    --home-grid-alpha: 0.075;
+    --home-asterisk-alpha: 0.12;
+    --home-mark-color: rgba(var(--home-deco-rgb), 0.8);
+    --home-mark-rule: rgba(var(--home-deco-rgb), 0.5);
   }
 }

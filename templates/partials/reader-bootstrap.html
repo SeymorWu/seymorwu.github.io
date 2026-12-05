@@ -10,6 +10,7 @@
       if (saved.theme) { root.setAttribute("data-reader-theme", saved.theme); }
       if (saved.width) { root.setAttribute("data-reader-width", saved.width); }
       if (saved.font) { root.setAttribute("data-reader-font", saved.font); }
+      if (saved.weight) { root.setAttribute("data-reader-weight", saved.weight); }
       if (typeof saved.size === "number") {
         root.style.setProperty("--reader-body-size", saved.size + "px");
       }

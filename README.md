@@ -15,7 +15,8 @@
 | Phase 1.2 | 克莱因蓝视觉体系 + 文章阅读器 | 已完成 |
 | Phase 1.3 | 公共模板化（Jinja2 + `config/site.json` + `dist/`） | 已完成 |
 | Phase 1.3+ | 内容驱动的文章发布、自动索引、Actions 自动部署 | 已完成 |
-| 后续 | Markdown 转换、Essays / Works / Projects 页面、真实内容 | 待用户下达 |
+| Phase 1.4 | Markdown 转文章源文件（零依赖独立脚本） | 已完成 |
+| 后续 | Essays / Works / Projects 页面、真实内容 | 待用户下达 |
 
 ## 结构
 
@@ -27,6 +28,7 @@ personal-website/
 ├── css/ js/ assets/             样式、脚本、字体与素材
 ├── scripts/build.py             构建：模板 + 文章 → dist
 ├── scripts/preview.py           一键构建 + 本地预览
+├── scripts/md2article.py        Markdown → 文章源文件（可选，零第三方依赖）
 ├── dist/                        生成结果（.gitignore）
 ├── .github/workflows/deploy.yml Actions 构建与部署
 └── docs/                        DESIGN.md · DEVELOPMENT.md
@@ -40,15 +42,19 @@ python scripts/preview.py                   # 构建 + 预览 http://localhost:8
 python scripts/preview.py --watch           # 预览 + 保存即自动重建
 python scripts/build.py                     # 只构建
 python scripts/preview.py --include-drafts  # 连同草稿预览
+python scripts/md2article.py my-post.md     # Markdown → content/articles/my-post.html
+python scripts/md2article.py my-post.md --import-images  # 同时转存 WPS 粘贴的本地图片
 ```
 
 ## 写一篇文章
 
-1. 复制 `content/articles/_template.html` → `content/articles/<slug>.html`；
+1. 复制 `content/articles/_template.html` → `content/articles/<slug>.html`，手写 front matter 与 HTML 正文；
+   或写好结构化 Markdown 后用 `python scripts/md2article.py my-post.md` 自动生成上述文件。
 2. 填 front matter（`title` / `date` / `category` / `layout` / `summary` / `status`）与正文；
 3. 预览确认，把 `status` 改成 `published`，提交推送。
 
 首页索引、编号、栏目计数、分类统计、排序说明与阅读时间全部自动生成，无需改模板。
+Markdown 的语义标签映射与参数见 [DEVELOPMENT.md](docs/DEVELOPMENT.md)「用 Markdown 写稿」。从 WPS/Word 粘贴的本地图片（`file:///C:\...`）用 `--import-images` 一键转存，桌面工具 `D:\个人网站资源\convert_md.bat` 里对应「转存本地图片」勾选框；两者都按内容哈希去重、可重复执行。
 
 ## 改全站内容
 
@@ -77,4 +83,3 @@ python scripts/preview.py --include-drafts  # 连同草稿预览
 
 - Essays / Works / Projects 栏目页（导航中为占位）。
 - 真实文章替换现有占位内容；页脚 GitHub 地址（当前 `github.com/USERNAME`）。
-- Markdown 转换（可选的后续步骤，会作为 `scripts/` 内的独立阶段实现）。

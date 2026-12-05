@@ -2,14 +2,24 @@
    typography.css — 字体声明与通用排版规则
    ──────────────────────────────────────────────────────────────────────────
    字体：思源宋体（Source Han Serif SC）＋思源黑体（Source Han Sans SC）
+        ＋ Kumbh Sans（首页宣言区的编辑标注，拉丁子集）
    授权：SIL Open Font License 1.1（原始许可文件见 assets/fonts/ 各目录）
    文件：assets/fonts/source-han-serif/NotoSerifSC-{Regular,Bold}.woff2
          assets/fonts/source-han-sans/NotoSansSC-{Regular,Bold,Black}.woff2
+         assets/fonts/kumbh-sans/KumbhSans-Latin.woff2（可变字重，仅拉丁）
    覆盖：单文件覆盖约 7,450 个汉字及常用标点，与 Google Fonts「chinese-simplified」
          子集一致；新增文章时无需重新生成字体。
    本文件只负责字族、字面与通用文字外观，不含页面级字号；
    首页字号见 style.css 的 --home-*，文章字号见 article.css 的 --reader-*。
    ========================================================================== */
+
+@font-face {
+  font-family: "Kumbh Sans Web";
+  src: url("../assets/fonts/kumbh-sans/KumbhSans-Latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "Source Han Serif SC Web";

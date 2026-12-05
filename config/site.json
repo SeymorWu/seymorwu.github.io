@@ -137,6 +137,10 @@
         "accent": "搞复杂"
       }
     ],
+    "hero_marks": {
+      "issue": "EDITORIAL / 001",
+      "motto": "EMBRACE COMPLEXITY."
+    },
     "lede": "以[万字解析]为代表的“半桶水杂谈”，是一档不太懂得长话短说的评论系列。我们关心亚文化社区事件及其背后的种种问题，重视事实、论证与创作实践，也欢迎不同意见。这里收录系列的完整台本，视频之外的评论、调查，以及一些不便在其他平台完整呈现的文字。",
     "index_heading": "页面索引 / Index",
     "after_content": "",
@@ -148,7 +152,7 @@
         "kind": "projects",
         "items": [
           {
-            "title": "DAYKEEP：个人事物主动提醒",
+            "title": "DAYKEEP：个人事务主动提醒（开发中）",
             "category": "工具",
             "date": "2026-12"
           },
@@ -161,21 +165,18 @@
         ]
       },
       {
-        "key": "updates",
-        "title": "更新记录",
-        "kind": "updates",
+        "key": "preview",
+        "title": "新作预告",
+        "kind": "preview",
         "items": [
           {
-            "date": "2026-12-01",
-            "text": "站点结构与索引上线"
-          },
-          {
-            "date": "2026-11-24",
-            "text": "阅读器与排版规范定稿"
-          },
-          {
-            "date": "2026-11-10",
-            "text": "字体与配色系统更新"
+            "title": "【半桶水评论】等待“岛娘”",
+            "category": "评论",
+            "meta": "预计 2027-01",
+            "summary": "当一个深陷舆论漩涡的人，决定跟风声鹤唳的互联网开个玩笑：会发生什么？在岛娘真正宣布自己的去向以前，互联网似乎已经准备好了一个属于它自己的“岛娘”，它只是在等待这个人出现。",
+            "cover": "",
+            "cover_alt": "",
+            "href": ""
           }
         ]
       },
@@ -189,19 +190,19 @@
       "title": "最近作品",
       "links": [
         {
-          "label": "占位：系列视频 EP.01",
-          "meta": "视频 · 2026-12",
-          "href": ""
+          "label": "[本站]好好的SCP社区，哪来的“内战”?",
+          "meta": "文章 · 2026-12",
+          "href": "pages/articles/video-script-01.html"
         },
         {
-          "label": "占位：相关长文（上）",
-          "meta": "文章 · 2026-11",
-          "href": ""
-        },
-        {
-          "label": "占位：直播回放",
+          "label": "[Bilibili]基金会诗寇蒂真的如此“糟糕”吗？",
           "meta": "视频 · 2026-10",
-          "href": ""
+          "href": "https://www.bilibili.com/video/BV1thHu6bEM4"
+        },
+        {
+          "label": "[Bilibili]SCP社区，哪来的“内战”？",
+          "meta": "视频 · 2026-08",
+          "href": "https://www.bilibili.com/video/BV1Wu4U61EmC"
         }
       ]
     }

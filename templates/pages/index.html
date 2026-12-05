@@ -45,11 +45,29 @@
         </div>
 
         <div class="home-intro__main">
-          <h1 class="home-title" id="home-title">
-            {%- for line in home.title_lines %}
-            <span class="home-title__line">{{ line.get('text', '') }}{% if line.get('accent') %}<span class="home-title__accent">{{ line.accent }}</span>{% endif %}</span>
-            {%- endfor %}
-          </h1>
+          <div class="home-hero">
+            <h1 class="home-title" id="home-title">
+              {%- for line in home.title_lines %}
+              <span class="home-title__line">{{ line.get('text', '') }}{% if line.get('accent') %}<span class="home-title__accent">{{ line.accent }}</span>{% endif %}</span>
+              {%- endfor %}
+            </h1>
+
+            {# 装饰层：排版网格 / 巨型星号 / 编辑标注。
+               纯视觉元素，不进入无障碍树，也不拦截鼠标事件。 #}
+            <div class="home-hero__decor" aria-hidden="true">
+              <span class="home-hero__grid"></span>
+              <svg class="home-hero__asterisk" viewBox="0 0 100 100" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="butt">
+                  <path d="M2 50H98M26 8.6 74 91.4M26 91.4 74 8.6"/>
+                </g>
+              </svg>
+              <span class="home-hero__mark">{{ home.hero_marks.issue }}</span>
+              <span class="home-hero__note">
+                <span class="home-hero__note-text">{{ home.hero_marks.motto }}</span>
+                <span class="home-hero__note-rule"></span>
+              </span>
+            </div>
+          </div>
           <p class="home-lede">{{ home.lede }}</p>
         </div>
       </div>
@@ -91,7 +109,7 @@
             </ol>
           </div>
 
-          <aside class="home-side" aria-label="项目、更新与分类">
+          <aside class="home-side" aria-label="项目、预告与分类">
             {%- for block in home.sidebar %}
             <section class="home-side__block" aria-labelledby="side-{{ block.key }}">
               <h3 class="home-side__title" id="side-{{ block.key }}">{{ block.title }}</h3>
@@ -115,6 +133,33 @@
                 </li>
                 {%- endfor %}
               </ul>
+              {%- elif block.kind == 'preview' %}
+              {#- 新作预告：封面可选（cover 留空则整块不出图），图框固定 16:9 -#}
+              {%- for item in block['items'] %}
+              <article class="preview">
+                {%- if item.get('cover') %}
+                <figure class="preview__cover">
+                  <img src="{{ url(item.cover) }}" alt="{{ item.get('cover_alt', '') }}" loading="lazy" decoding="async">
+                </figure>
+                {%- endif %}
+                <p class="preview__meta">
+                  <span class="preview__cat">{{ item.category }}</span>
+                  {%- if item.get('meta') %}
+                  <span class="preview__note">{{ item.meta }}</span>
+                  {%- endif %}
+                </p>
+                <h4 class="preview__title">
+                  {%- if item.get('href') %}
+                  <a href="{{ url(item.href) }}">{{ item.title }}</a>
+                  {%- else %}
+                  {{ item.title }}
+                  {%- endif %}
+                </h4>
+                {%- if item.get('summary') %}
+                <p class="preview__summary">{{ item.summary }}</p>
+                {%- endif %}
+              </article>
+              {%- endfor %}
               {%- elif block.kind == 'updates' %}
               <ul class="log">
                 {%- for item in block['items'] %}

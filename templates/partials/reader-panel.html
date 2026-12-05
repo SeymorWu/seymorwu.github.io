@@ -1,20 +1,31 @@
 {#-
   partials/reader-panel.html — 阅读设置面板（默认收起）
+  结构：标题栏（含收起按钮）→ 两列设置网格（字号 / 宽度、字体 / 字重）→ 主题三块预览 → 底栏
   交互见 js/reader.js；新增主题时同步 css/variables.css 的 html[data-reader-theme]。
+  默认值（面板 aria-pressed 初值与 article.html 的 html 属性一致）：
+    字号 18 · 宽度 标准 · 字体 宋体 · 字重 常规 · 主题 纸张
 -#}
 <div class="reader-panel" id="reader-panel" hidden>
+  <div class="reader-panel__head">
+    <p class="reader-panel__title">Reading Preferences <span class="reader-panel__title-cn">/ 阅读设置</span></p>
+    <button class="reader-panel__close" id="reader-panel-close" type="button" aria-label="收起阅读设置">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+
   <div class="reader-panel__grid">
     <div class="reader-group" role="group" aria-labelledby="reader-group-size">
-      <span class="reader-group__label" id="reader-group-size">字号</span>
-      <div class="reader-group__options">
-        <button class="reader-option" type="button" data-reader-size="smaller" aria-label="减小字号">A−</button>
-        <button class="reader-option" type="button" data-reader-size="larger" aria-label="增大字号">A＋</button>
-        <span class="reader-option reader-option__value" data-reader-size-value aria-live="polite">18px</span>
+      <p class="reader-group__label" id="reader-group-size">字号 <span class="reader-group__en">/ SIZE</span></p>
+      <div class="reader-group__options reader-group__options--size">
+        <button class="reader-option reader-option--step" type="button" data-reader-size="smaller" aria-label="减小字号">A−</button>
+        <span class="reader-size-value" data-reader-size-value>18</span>
+        <button class="reader-option reader-option--step" type="button" data-reader-size="larger" aria-label="增大字号">A＋</button>
       </div>
+      <span class="reader-sr" data-reader-size-live aria-live="polite">当前字号 18 像素</span>
     </div>
 
     <div class="reader-group" role="group" aria-labelledby="reader-group-width">
-      <span class="reader-group__label" id="reader-group-width">阅读宽度</span>
+      <p class="reader-group__label" id="reader-group-width">阅读宽度 <span class="reader-group__en">/ WIDTH</span></p>
       <div class="reader-group__options">
         <button class="reader-option" type="button" data-reader-width-value="narrow" aria-pressed="false">窄幅</button>
         <button class="reader-option" type="button" data-reader-width-value="standard" aria-pressed="true">标准</button>
@@ -23,25 +34,42 @@
     </div>
 
     <div class="reader-group" role="group" aria-labelledby="reader-group-font">
-      <span class="reader-group__label" id="reader-group-font">正文字体</span>
+      <p class="reader-group__label" id="reader-group-font">字体 <span class="reader-group__en">/ TYPEFACE</span></p>
       <div class="reader-group__options">
         <button class="reader-option" type="button" data-reader-font-value="serif" aria-pressed="true">宋体</button>
         <button class="reader-option" type="button" data-reader-font-value="sans" aria-pressed="false">黑体</button>
       </div>
     </div>
 
-    <div class="reader-group" role="group" aria-labelledby="reader-group-theme">
-      <span class="reader-group__label" id="reader-group-theme">阅读主题</span>
+    <div class="reader-group" role="group" aria-labelledby="reader-group-weight">
+      <p class="reader-group__label" id="reader-group-weight">字重 <span class="reader-group__en">/ WEIGHT</span></p>
       <div class="reader-group__options">
-        <button class="reader-option" type="button" data-reader-theme-value="light" aria-pressed="false">明亮</button>
-        <button class="reader-option" type="button" data-reader-theme-value="paper" aria-pressed="true">纸张</button>
-        <button class="reader-option" type="button" data-reader-theme-value="dark" aria-pressed="false">夜间</button>
+        <button class="reader-option" type="button" data-reader-weight-value="normal" aria-pressed="true">常规</button>
+        <button class="reader-option" type="button" data-reader-weight-value="heavy" aria-pressed="false">厚重</button>
+      </div>
+    </div>
+
+    <div class="reader-group reader-group--wide" role="group" aria-labelledby="reader-group-theme">
+      <p class="reader-group__label" id="reader-group-theme">阅读主题 <span class="reader-group__en">/ THEME</span></p>
+      <div class="reader-themes">
+        <button class="reader-theme reader-theme--light" type="button" data-reader-theme-value="light" aria-pressed="false">
+          <span class="reader-theme__sample" aria-hidden="true">Aa</span>
+          <span class="reader-theme__name">明亮</span>
+        </button>
+        <button class="reader-theme reader-theme--paper" type="button" data-reader-theme-value="paper" aria-pressed="true">
+          <span class="reader-theme__sample" aria-hidden="true">Aa</span>
+          <span class="reader-theme__name">纸张</span>
+        </button>
+        <button class="reader-theme reader-theme--dark" type="button" data-reader-theme-value="dark" aria-pressed="false">
+          <span class="reader-theme__sample" aria-hidden="true">Aa</span>
+          <span class="reader-theme__name">夜间</span>
+        </button>
       </div>
     </div>
   </div>
 
   <div class="reader-panel__footer">
-    <p class="reader__hint">设置保存在本机浏览器，仅影响文章页。按 Esc 收起面板。</p>
+    <p class="reader__hint">设置自动保存至本机浏览器</p>
     <button class="reader__reset" id="reader-reset" type="button">恢复默认</button>
   </div>
 </div>
