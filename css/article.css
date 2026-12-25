@@ -985,6 +985,56 @@ html[data-reader-end="on"] .toc-fab {
   text-indent: 0;
 }
 
+/* ── 04B 英文文章局部排版：仅 html[lang="en"] 的阅读器 ────────────────
+   字族改用拉丁优先栈（Georgia / 自托管 Kumbh Sans），并单独设置行高、
+   段距、字距与标题换行；中文文章保持原参数。 */
+html[lang="en"] .page--reader {
+  --font-serif: var(--font-serif-en);
+  --font-sans: var(--font-sans-en);
+  --reader-font: var(--font-serif-en);
+  --reader-body-lh: var(--reader-en-body-lh);
+  --reader-body-tracking: var(--reader-en-body-tracking);
+  --reader-para-gap: var(--reader-en-para-gap);
+  --reader-title-lh: var(--reader-en-title-lh);
+  --reader-heading-lh: var(--reader-en-heading-lh);
+}
+
+html[lang="en"][data-reader-font="sans"] .page--reader {
+  --reader-font: var(--font-sans-en);
+}
+
+html[lang="en"] .page--reader .article__title {
+  letter-spacing: var(--reader-en-title-tracking);
+  text-wrap: balance;
+}
+
+html[lang="en"] .page--reader .article__body h1,
+html[lang="en"] .page--reader .article__body h2,
+html[lang="en"] .page--reader .article__body h3 {
+  letter-spacing: var(--reader-en-heading-tracking);
+  text-wrap: balance;
+}
+
+html[lang="en"] .page--reader .article__body > p {
+  text-wrap: pretty;
+}
+
+/* 英文引用块：沿用 4px 左线 + 浅蓝底，收紧行高避免长段落过散 */
+html[lang="en"] .page--reader .article__body blockquote {
+  line-height: 1.62;
+}
+
+/* 英文按钮文案较长：收紧分段按钮的左右内边距与最小宽度，窄阅读宽度下仍保持一行 */
+html[lang="en"] .page--reader .reader-group__options:not(.reader-group__options--size) .reader-option {
+  min-width: 4rem;
+  padding-inline: var(--space-2);
+}
+
+/* 英文文章页：阅读设置展开时收起右下角目录入口，避免遮挡主题选项（中文页面保持原行为） */
+html[lang="en"] .reader-layout:has(.reader-panel:not([hidden])) .toc-fab {
+  display: none;
+}
+
 /* 文章内的说明段：无衬线、无缩进、浅蓝底 */
 .article__note {
   padding: var(--space-3) var(--space-4);

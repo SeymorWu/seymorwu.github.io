@@ -16,6 +16,7 @@
 | Phase 1.3 | 公共模板化（Jinja2 + `config/site.json` + `dist/`） | 已完成 |
 | Phase 1.3+ | 内容驱动的文章发布、自动索引、Actions 自动部署 | 已完成 |
 | Phase 1.4 | Markdown 转文章源文件（零依赖独立脚本） | 已完成 |
+| Phase 1.5 | 英文调查文章、单篇文章英文页面适配与版头响应式优化 | 已完成 |
 | 后续 | Essays / Works / Projects 页面、真实内容 | 待用户下达 |
 
 ## 结构

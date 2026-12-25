@@ -19,7 +19,7 @@ personal-website/
 │   ├── partials/                header · footer · reader-panel · reader-bootstrap
 │   └── pages/                   index · about（非文章页面）
 ├── config/site.json             全站公共内容
-├── css/  js/  assets/           样式、脚本、字体与素材（构建时原样复制）
+├── css/  js/  assets/           样式、脚本、字体与素材（构建时原样复制；js/header.js 为全站版头折叠菜单）
 ├── scripts/
 │   ├── build.py                 构建脚本（模板 + 文章 → dist）
 │   └── preview.py               一键构建 + 本地预览
@@ -60,12 +60,20 @@ status: published
 | `layout` | 是 | `literary`（文学，首行缩进 2em）或 `essay`（评论/技术，不缩进） |
 | `summary` | 是 | 摘要，显示在首页索引 |
 | `status` | 是 | `published` / `sample` / `draft`，见下表 |
+| `lang` | 否 | 页面语言；省略时用 `site.lang`（全站默认中文）。目前支持 `en`，会启用英文界面、英文日期与英文页排版 |
 
 | status | 生成页面 | 进入首页索引 | 说明 |
 |---|---|---|---|
 | `published` | 是 | 是 | 正式文章 |
 | `sample` | 是 | 否 | 示例/演示文章，页面加 `<meta name="robots" content="noindex">` |
 | `draft` | 否（`--include-drafts` 时生成） | 否 | 草稿；本地预览可加参数查看 |
+
+### 页面级英文适配
+
+- 文章 front matter 写 `lang: en` 即启用英文页面；不写或写 `zh-CN` 的文章与首页保持原中文界面、原字体与原排版。
+- 英文界面文案只在 `config/site.json → locales.en` 维护：`site`、`nav`、`footer`、`ui`、`categories`（分类名映射）、`statusLabels`、`ogLocale`。`ui` 必须提供与 `scripts/build.py → DEFAULT_UI` 相同的键，缺键时构建直接报错，避免半英文半中文；版头折叠菜单直接复用该页面的 `nav` 与 `ui.navMenuOpen` / `ui.navMenuClose`，不另建文案。
+- 英文页面由构建脚本输出 `lang="en"`、英文长日期、`canonical`、Open Graph 与 Twitter Card；正文保持源文件原样（图片、链接、引文、翻译声明不改写）。
+- 英文排版只在 `html[lang="en"] .page--reader` 下生效：拉丁优先字族、正文行高 1.72、字距 0.005em、段距 1.05em，标题收紧字距并启用平衡换行，块引用行高 1.62。中文文章继续使用原 `--reader-*` 参数。
 
 阅读时间由构建脚本按正文字数自动计算（约 350 字/分钟，四舍五入取整），不需要填写。
 
@@ -158,6 +166,8 @@ Markdown 文件可以自带同样的 front matter（`---` 包裹的 `key: value`
 | `site.name` / `site.issue` / `site.year` | 版头站名、期号标记、版权年份 |
 | `site.subtitle` / `site.description` | 副标题与默认 meta 描述 |
 | `site.author` | 全站作者名（文章内的 `author` 优先） |
+| `site.url` | 站点绝对地址；非默认语言文章页的 `canonical` / Open Graph URL 前缀 |
+| `locales.en` | 仅英文文章页取用的页面级语言包（站名、导航、页脚、界面文案、分类映射、`ogLocale`），不改变全站默认中文 |
 | `nav[]` | 顶部导航（`label` / `href` / `key` / `pending`） |
 | `footer.copyright` | 版权行，`{year}` 自动替换 |
 | `footer.columns[]` | 页脚栏目及其中的链接或纯文本行 |

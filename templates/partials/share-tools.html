@@ -7,24 +7,24 @@
 -#}
 <div class="share-tools share-tools--{{ share_variant }}" data-share-tools>
   {%- if share_variant == 'rail' %}
-  <p class="share-tools__label">Share</p>
+  <p class="share-tools__label">{{ ui.shareLabelRail }}</p>
   <span class="share-tools__rule" aria-hidden="true"></span>
   {%- elif share_variant == 'end' %}
-  <p class="share-tools__label share-tools__label--end">分享本文</p>
+  <p class="share-tools__label share-tools__label--end">{{ ui.shareLabelEnd }}</p>
   {%- endif %}
   <div class="share-tools__actions">
-    <button class="share-btn" type="button" data-share-action="copy" aria-label="复制本文永久链接">
+    <button class="share-btn" type="button" data-share-action="copy" aria-label="{{ ui.shareCopyAria }}">
       <span class="share-btn__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <path d="M10.2 13.2a4.4 4.4 0 0 0 6.3 0l2.1-2.1a4.4 4.4 0 0 0-6.3-6.3l-1 1"/>
           <path d="M13.8 10.8a4.4 4.4 0 0 0-6.3 0l-2.1 2.1a4.4 4.4 0 0 0 6.3 6.3l1-1"/>
         </svg>
       </span>
-      <span class="share-btn__text" data-share-label>复制</span>
+      <span class="share-btn__text" data-share-label>{{ ui.shareCopyText }}</span>
     </button>
 
     {#- 系统分享：默认隐藏，仅当浏览器支持 Web Share 时由脚本显示 -#}
-    <button class="share-btn" type="button" data-share-action="share" aria-label="使用系统分享" hidden>
+    <button class="share-btn" type="button" data-share-action="share" aria-label="{{ ui.shareNativeAria }}" hidden>
       <span class="share-btn__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <path d="M12 15.4V4.2"/>
@@ -32,16 +32,16 @@
           <path d="M6.4 11.4H5.2a1 1 0 0 0-1 1v6.2a1 1 0 0 0 1 1h13.6a1 1 0 0 0 1-1v-6.2a1 1 0 0 0-1-1h-1.2"/>
         </svg>
       </span>
-      <span class="share-btn__text">分享</span>
+      <span class="share-btn__text">{{ ui.shareNativeText }}</span>
     </button>
 
-    <button class="share-btn share-btn--fav" type="button" data-share-action="favorite" aria-pressed="false" aria-label="收藏本页">
+    <button class="share-btn share-btn--fav" type="button" data-share-action="favorite" aria-pressed="false" aria-label="{{ ui.shareFavAria }}">
       <span class="share-btn__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <path class="share-btn__bookmark" d="M7 4.2h10a1 1 0 0 1 1 1v14.6l-6-4-6 4V5.2a1 1 0 0 1 1-1z"/>
         </svg>
       </span>
-      <span class="share-btn__text" data-fav-label>收藏</span>
+      <span class="share-btn__text" data-fav-label>{{ ui.shareFavText }}</span>
     </button>
   </div>
   <p class="share-tools__status" data-share-status role="status" aria-live="polite"></p>

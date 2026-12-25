@@ -11,7 +11,7 @@
     page      当前页元数据：title / description / active / body_class / end_mark
 -#}
 <!DOCTYPE html>
-<html lang="{{ site.lang }}"{% block html_attrs %}{% endblock %}>
+<html lang="{{ page.lang }}"{% block html_attrs %}{% endblock %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,8 +39,8 @@
   {% block head_extra %}{% endblock %}
   {% block head_reader_css %}{% endblock %}
 </head>
-<body class="{{ page.body_class }}">
-  <a class="skip-link" href="#main">{% block skip_label %}跳到主要内容{% endblock %}</a>
+<body class="{{ page.body_class }}"{% if i18n_json %} data-i18n="{{ i18n_json }}"{% endif %}>
+  <a class="skip-link" href="#main">{% block skip_label %}{{ ui.skipToContent }}{% endblock %}</a>
 
   {% include "partials/header.html" %}
 
@@ -49,6 +49,7 @@
   {% include "partials/footer.html" %}
 
   {% block scripts %}
+  <script src="{{ rel }}js/header.js" defer></script>
   <script src="{{ rel }}js/main.js" defer></script>
   {%- if page.home_panel %}
   <script src="{{ rel }}js/home-panel.js" defer></script>

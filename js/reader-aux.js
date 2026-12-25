@@ -16,9 +16,20 @@
 
   var doc = document;
   var root = doc.documentElement;
+  var strings = {};
+  try {
+    var i18nHost = doc.body || root;
+    strings = JSON.parse(i18nHost.getAttribute("data-i18n") || "{}") || {};
+  } catch (error) {
+    strings = {};
+  }
   var articleBody = doc.querySelector(".article__body");
   if (!articleBody) {
     return;
+  }
+
+  function uiText(key, fallback) {
+    return typeof strings[key] === "string" ? strings[key] : fallback;
   }
 
   var header = doc.querySelector(".site-header");
@@ -275,9 +286,9 @@
 
   function flashCopied() {
     window.clearTimeout(copyTimer);
-    setCopyLabel("已复制");
+    setCopyLabel(uiText("shareCopied", "已复制"));
     copyTimer = window.setTimeout(function () {
-      setCopyLabel("复制");
+      setCopyLabel(uiText("shareCopyText", "复制"));
     }, 1800);
   }
 
@@ -286,7 +297,7 @@
       flashCopied();
       setStatus("");
     }, function () {
-      setStatus("无法访问剪贴板，请手动复制地址栏链接");
+      setStatus(uiText("shareClipboardError", "无法访问剪贴板，请手动复制地址栏链接"));
     });
   }
 
@@ -340,10 +351,14 @@
     var saved = Object.prototype.hasOwnProperty.call(readFavorites(), pageUrl());
     Array.prototype.forEach.call(doc.querySelectorAll('[data-share-action="favorite"]'), function (btn) {
       btn.setAttribute("aria-pressed", saved ? "true" : "false");
-      btn.setAttribute("aria-label", saved ? "取消收藏本页" : "收藏本页");
+      btn.setAttribute("aria-label", saved
+        ? uiText("shareFavActiveAria", "取消收藏本页")
+        : uiText("shareFavAria", "收藏本页"));
       var label = btn.querySelector("[data-fav-label]");
       if (label) {
-        label.textContent = saved ? "已收藏" : "收藏";
+        label.textContent = saved
+          ? uiText("shareFavActiveText", "已收藏")
+          : uiText("shareFavText", "收藏");
       }
     });
   }
@@ -353,10 +368,10 @@
     var key = pageUrl();
     if (map[key]) {
       delete map[key];
-      setStatus("已取消收藏");
+      setStatus(uiText("shareStatusFavOff", "已取消收藏"));
     } else {
       map[key] = { title: pageTitle(), ts: Date.now() };
-      setStatus("已收藏，可在本机浏览器找回");
+      setStatus(uiText("shareStatusFavOn", "已收藏，可在本机浏览器找回"));
     }
     writeFavorites(map);
     syncFavoriteUI();

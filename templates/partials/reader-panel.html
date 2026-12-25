@@ -7,69 +7,69 @@
 -#}
 <div class="reader-panel" id="reader-panel" hidden>
   <div class="reader-panel__head">
-    <p class="reader-panel__title">Reading Preferences <span class="reader-panel__title-cn">/ 阅读设置</span></p>
-    <button class="reader-panel__close" id="reader-panel-close" type="button" aria-label="收起阅读设置">
+    <p class="reader-panel__title">{{ ui.panelTitle }}{% if ui.panelTitleAlt %} <span class="reader-panel__title-cn">/ {{ ui.panelTitleAlt }}</span>{% endif %}</p>
+    <button class="reader-panel__close" id="reader-panel-close" type="button" aria-label="{{ ui.panelCloseLabel }}">
       <span aria-hidden="true">×</span>
     </button>
   </div>
 
   <div class="reader-panel__grid">
     <div class="reader-group" role="group" aria-labelledby="reader-group-size">
-      <p class="reader-group__label" id="reader-group-size">字号 <span class="reader-group__en">/ SIZE</span></p>
+      <p class="reader-group__label" id="reader-group-size">{{ ui.groupSize }}{% if ui.groupSizeAlt %} <span class="reader-group__en">/ {{ ui.groupSizeAlt }}</span>{% endif %}</p>
       <div class="reader-group__options reader-group__options--size">
-        <button class="reader-option reader-option--step" type="button" data-reader-size="smaller" aria-label="减小字号">A−</button>
+        <button class="reader-option reader-option--step" type="button" data-reader-size="smaller" aria-label="{{ ui.sizeSmallerLabel }}">A−</button>
         <span class="reader-size-value" data-reader-size-value>18</span>
-        <button class="reader-option reader-option--step" type="button" data-reader-size="larger" aria-label="增大字号">A＋</button>
+        <button class="reader-option reader-option--step" type="button" data-reader-size="larger" aria-label="{{ ui.sizeLargerLabel }}">A＋</button>
       </div>
-      <span class="reader-sr" data-reader-size-live aria-live="polite">当前字号 18 像素</span>
+      <span class="reader-sr" data-reader-size-live aria-live="polite">{{ ui.sizeLiveTemplate | replace('{n}', '18') }}</span>
     </div>
 
     <div class="reader-group" role="group" aria-labelledby="reader-group-width">
-      <p class="reader-group__label" id="reader-group-width">阅读宽度 <span class="reader-group__en">/ WIDTH</span></p>
+      <p class="reader-group__label" id="reader-group-width">{{ ui.groupWidth }}{% if ui.groupWidthAlt %} <span class="reader-group__en">/ {{ ui.groupWidthAlt }}</span>{% endif %}</p>
       <div class="reader-group__options">
-        <button class="reader-option" type="button" data-reader-width-value="narrow" aria-pressed="false">窄幅</button>
-        <button class="reader-option" type="button" data-reader-width-value="standard" aria-pressed="true">标准</button>
-        <button class="reader-option" type="button" data-reader-width-value="wide" aria-pressed="false">宽幅</button>
+        <button class="reader-option" type="button" data-reader-width-value="narrow" aria-pressed="false">{{ ui.widthNarrow }}</button>
+        <button class="reader-option" type="button" data-reader-width-value="standard" aria-pressed="true">{{ ui.widthStandard }}</button>
+        <button class="reader-option" type="button" data-reader-width-value="wide" aria-pressed="false">{{ ui.widthWide }}</button>
       </div>
     </div>
 
     <div class="reader-group" role="group" aria-labelledby="reader-group-font">
-      <p class="reader-group__label" id="reader-group-font">字体 <span class="reader-group__en">/ TYPEFACE</span></p>
+      <p class="reader-group__label" id="reader-group-font">{{ ui.groupFont }}{% if ui.groupFontAlt %} <span class="reader-group__en">/ {{ ui.groupFontAlt }}</span>{% endif %}</p>
       <div class="reader-group__options">
-        <button class="reader-option" type="button" data-reader-font-value="serif" aria-pressed="true">宋体</button>
-        <button class="reader-option" type="button" data-reader-font-value="sans" aria-pressed="false">黑体</button>
+        <button class="reader-option" type="button" data-reader-font-value="serif" aria-pressed="true">{{ ui.fontSerif }}</button>
+        <button class="reader-option" type="button" data-reader-font-value="sans" aria-pressed="false">{{ ui.fontSans }}</button>
       </div>
     </div>
 
     <div class="reader-group" role="group" aria-labelledby="reader-group-weight">
-      <p class="reader-group__label" id="reader-group-weight">字重 <span class="reader-group__en">/ WEIGHT</span></p>
+      <p class="reader-group__label" id="reader-group-weight">{{ ui.groupWeight }}{% if ui.groupWeightAlt %} <span class="reader-group__en">/ {{ ui.groupWeightAlt }}</span>{% endif %}</p>
       <div class="reader-group__options">
-        <button class="reader-option" type="button" data-reader-weight-value="normal" aria-pressed="true">常规</button>
-        <button class="reader-option" type="button" data-reader-weight-value="heavy" aria-pressed="false">厚重</button>
+        <button class="reader-option" type="button" data-reader-weight-value="normal" aria-pressed="true">{{ ui.weightNormal }}</button>
+        <button class="reader-option" type="button" data-reader-weight-value="heavy" aria-pressed="false">{{ ui.weightHeavy }}</button>
       </div>
     </div>
 
     <div class="reader-group reader-group--wide" role="group" aria-labelledby="reader-group-theme">
-      <p class="reader-group__label" id="reader-group-theme">阅读主题 <span class="reader-group__en">/ THEME</span></p>
+      <p class="reader-group__label" id="reader-group-theme">{{ ui.groupTheme }}{% if ui.groupThemeAlt %} <span class="reader-group__en">/ {{ ui.groupThemeAlt }}</span>{% endif %}</p>
       <div class="reader-themes">
         <button class="reader-theme reader-theme--light" type="button" data-reader-theme-value="light" aria-pressed="false">
           <span class="reader-theme__sample" aria-hidden="true">Aa</span>
-          <span class="reader-theme__name">明亮</span>
+          <span class="reader-theme__name">{{ ui.themeLight }}</span>
         </button>
         <button class="reader-theme reader-theme--paper" type="button" data-reader-theme-value="paper" aria-pressed="true">
           <span class="reader-theme__sample" aria-hidden="true">Aa</span>
-          <span class="reader-theme__name">纸张</span>
+          <span class="reader-theme__name">{{ ui.themePaper }}</span>
         </button>
         <button class="reader-theme reader-theme--dark" type="button" data-reader-theme-value="dark" aria-pressed="false">
           <span class="reader-theme__sample" aria-hidden="true">Aa</span>
-          <span class="reader-theme__name">夜间</span>
+          <span class="reader-theme__name">{{ ui.themeDark }}</span>
         </button>
       </div>
     </div>
   </div>
 
   <div class="reader-panel__footer">
-    <p class="reader__hint">设置自动保存至本机浏览器</p>
-    <button class="reader__reset" id="reader-reset" type="button">恢复默认</button>
+    <p class="reader__hint">{{ ui.panelHint }}</p>
+    <button class="reader__reset" id="reader-reset" type="button">{{ ui.panelReset }}</button>
   </div>
 </div>

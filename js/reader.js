@@ -25,7 +25,18 @@
   var MAX_SIZE = 26;
 
   var root = document.documentElement;
+  var strings = {};
+  try {
+    var i18nHost = document.body || root;
+    strings = JSON.parse(i18nHost.getAttribute("data-i18n") || "{}") || {};
+  } catch (error) {
+    strings = {};
+  }
   var state = readState();
+
+  function uiText(key, fallback) {
+    return typeof strings[key] === "string" ? strings[key] : fallback;
+  }
 
   function readState() {
     var next = {
@@ -96,7 +107,8 @@
 
     var sizeLive = document.querySelector("[data-reader-size-live]");
     if (sizeLive) {
-      sizeLive.textContent = "当前字号 " + state.size + " 像素";
+      sizeLive.textContent = uiText("sizeLiveTemplate", "当前字号 {n} 像素")
+        .replace("{n}", String(state.size));
     }
 
     var smaller = document.querySelector('[data-reader-size="smaller"]');

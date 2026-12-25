@@ -40,6 +40,7 @@ import math
 import re
 import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -82,7 +83,100 @@ ARTICLE_OUTPUT_DIR = "pages/articles"
 ARTICLE_TEMPLATE = "article.html"
 ARTICLE_SKIP_PREFIX = "_"
 READING_CHARS_PER_MINUTE = 350
+ENGLISH_WORDS_PER_MINUTE = 220
 STATUS_LABELS = {"sample": "示例", "draft": "草稿"}
+MONTHS_EN = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+
+# 文章页界面文案。默认语言（config/site.json → site.lang）沿用中文；
+# 其他语言的完整文案放在 config/site.json → locales.<lang>.ui，
+# 仅在该语言的页面渲染时使用，不改动全站默认界面。
+DEFAULT_UI = {
+    "skipToContent": "跳到主要内容",
+    "skipToArticle": "跳到正文",
+    "mainNavLabel": "主导航",
+    "navMenuOpen": "打开导航菜单",
+    "navMenuClose": "关闭导航菜单",
+    "pendingPageTitle": "页面待创建",
+    "footerTextSeparator": "：",
+    "shareAndBookmarkLabel": "分享与收藏",
+    "backToIndex": "返回文章索引",
+    "backArrow": "← ",
+    "readerSettings": "阅读设置",
+    "panelTitle": "Reading Preferences",
+    "panelTitleAlt": "阅读设置",
+    "panelCloseLabel": "收起阅读设置",
+    "groupSize": "字号",
+    "groupSizeAlt": "SIZE",
+    "groupWidth": "阅读宽度",
+    "groupWidthAlt": "WIDTH",
+    "groupFont": "字体",
+    "groupFontAlt": "TYPEFACE",
+    "groupWeight": "字重",
+    "groupWeightAlt": "WEIGHT",
+    "groupTheme": "阅读主题",
+    "groupThemeAlt": "THEME",
+    "sizeSmallerLabel": "减小字号",
+    "sizeLargerLabel": "增大字号",
+    "sizeLiveTemplate": "当前字号 {n} 像素",
+    "widthNarrow": "窄幅",
+    "widthStandard": "标准",
+    "widthWide": "宽幅",
+    "fontSerif": "宋体",
+    "fontSans": "黑体",
+    "weightNormal": "常规",
+    "weightHeavy": "厚重",
+    "themeLight": "明亮",
+    "themePaper": "纸张",
+    "themeDark": "夜间",
+    "panelHint": "设置自动保存至本机浏览器",
+    "panelReset": "恢复默认",
+    "metaAuthor": "作者",
+    "metaPublished": "发布",
+    "metaUpdated": "更新",
+    "readingPrefix": "阅读 约 ",
+    "readingSuffix": " 分钟",
+    "shareLabelRail": "Share",
+    "shareLabelEnd": "分享本文",
+    "shareCopyAria": "复制本文永久链接",
+    "shareCopyText": "复制",
+    "shareCopied": "已复制",
+    "shareClipboardError": "无法访问剪贴板，请手动复制地址栏链接",
+    "shareNativeAria": "使用系统分享",
+    "shareNativeText": "分享",
+    "shareFavAria": "收藏本页",
+    "shareFavActiveAria": "取消收藏本页",
+    "shareFavText": "收藏",
+    "shareFavActiveText": "已收藏",
+    "shareStatusFavOn": "已收藏，可在本机浏览器找回",
+    "shareStatusFavOff": "已取消收藏",
+    "tocLabel": "文章目录",
+    "tocTitle": "目录",
+    "tocTitleAlt": "Contents",
+    "tocFabAria": "打开文章目录",
+    "tocFabText": "目录",
+    "tocSheetTitle": "文章目录",
+    "tocCloseAria": "关闭目录",
+    "tocReadPrefix": "已读 ",
+    "tocReadSuffix": "%",
+    "articleEnd": "End",
+}
+
+# 仅这些界面文案会交给前端脚本（通过 <body data-i18n>，只在非默认语言页面输出）。
+JS_UI_KEYS = (
+    "sizeLiveTemplate",
+    "shareCopied",
+    "shareCopyText",
+    "shareClipboardError",
+    "shareFavAria",
+    "shareFavActiveAria",
+    "shareFavText",
+    "shareFavActiveText",
+    "shareStatusFavOn",
+    "shareStatusFavOff",
+)
 
 EXTERNAL_PREFIXES = ("http://", "https://", "#", "mailto:", "tel:")
 LINK_PATTERN = re.compile(r'(src|href)="([^"]+)"')
@@ -155,11 +249,28 @@ def strip_html(html: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def estimate_reading_minutes(body: str) -> int:
+def estimate_reading_minutes(body: str, lang: str = "zh-CN") -> int:
     text = strip_html(body)
+    if not lang.lower().startswith("zh"):
+        words = len(re.findall(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)?", text))
+        return max(1, math.ceil(words / ENGLISH_WORDS_PER_MINUTE))
     cjk = len(re.findall(r"[\u3400-\u9fff]", text))
     latin = len(re.findall(r"[A-Za-z0-9]+", text))
     return max(1, math.ceil((cjk + latin * 2) / READING_CHARS_PER_MINUTE))
+
+
+def format_article_date(value: str, localized: bool) -> tuple[str, str]:
+    """返回 (显示文本, datetime 属性值)。仅非默认语言页面改用英文长日期。"""
+    if not value:
+        return "", ""
+    iso = value.replace("/", "-")
+    if not localized:
+        return value, iso
+    try:
+        parsed = datetime.strptime(iso, "%Y-%m-%d")
+    except ValueError:
+        return value, iso
+    return f"{MONTHS_EN[parsed.month - 1]} {parsed.day}, {parsed.year}", iso
 
 
 def rewrite_body_links(body: str, rel_prefix: str) -> str:
@@ -181,9 +292,11 @@ DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 
-def load_articles(include_drafts: bool) -> tuple[list[dict], list[str]]:
+def load_articles(include_drafts: bool, config: dict) -> tuple[list[dict], list[str]]:
     articles: list[dict] = []
     skipped: list[str] = []
+    default_language = config["site"]["lang"]
+    locales = config.get("locales", {})
 
     if not CONTENT_ARTICLES.exists():
         return articles, ["content/articles/ 不存在，已跳过文章生成"]
@@ -225,7 +338,30 @@ def load_articles(include_drafts: bool) -> tuple[list[dict], list[str]]:
             skipped.append(f"{source.name}：草稿，默认不生成（--include-drafts 可预览）")
             continue
 
+        lang = meta.get("lang", "").strip() or default_language
+        if lang != default_language and lang not in locales:
+            skipped.append(f"{source.name}：lang={lang} 没有对应的界面语言配置，已跳过")
+            continue
+
+        localized = lang != default_language
+        locale = locales.get(lang, {}) if localized else {}
         output = f"{ARTICLE_OUTPUT_DIR}/{slug}.html"
+        date_display, date_iso = format_article_date(meta["date"], localized)
+        updated_display, updated_iso = format_article_date(meta.get("updated", ""), localized)
+
+        canonical_url = ""
+        og_image = ""
+        og_locale = ""
+        if localized:
+            base_url = str(config["site"].get("url", "")).rstrip("/")
+            if base_url:
+                canonical_url = f"{base_url}/{output}"
+                image_match = re.search(r'<img[^>]+src="([^"]+)"', body, re.I)
+                if image_match:
+                    src = image_match.group(1)
+                    og_image = src if src.startswith(("http://", "https://")) else f"{base_url}/{src.lstrip('/')}"
+            og_locale = locale.get("ogLocale", lang.replace("-", "_"))
+
         articles.append(
             {
                 "slug": slug,
@@ -235,13 +371,23 @@ def load_articles(include_drafts: bool) -> tuple[list[dict], list[str]]:
                 "author": meta.get("author", ""),
                 "date": meta["date"],
                 "updated": meta.get("updated", ""),
+                "date_display": date_display,
+                "date_iso": date_iso,
+                "updated_display": updated_display,
+                "updated_iso": updated_iso,
                 "category": meta["category"],
+                "display_category": locale.get("categories", {}).get(meta["category"], meta["category"]) if localized else meta["category"],
                 "layout": meta["layout"],
                 "summary": meta["summary"],
                 "status": status,
-                "status_label": STATUS_LABELS.get(status, ""),
+                "status_label": locale.get("statusLabels", {}).get(status, STATUS_LABELS.get(status, "")) if localized else STATUS_LABELS.get(status, ""),
+                "lang": lang,
+                "localized": localized,
                 "body": rewrite_body_links(body, rel_prefix_for(output)),
-                "reading_minutes": estimate_reading_minutes(body),
+                "reading_minutes": estimate_reading_minutes(body, lang),
+                "canonical_url": canonical_url,
+                "og_image": og_image,
+                "og_locale": og_locale,
                 "output": output,
             }
         )
@@ -319,14 +465,55 @@ def copy_static(target_root: Path) -> int:
     return copied
 
 
-def base_context(config: dict, rel: str, page: dict) -> dict:
+def build_locale_context(config: dict, lang: str) -> dict:
+    """按页面语言取界面上下文；默认语言直接复用全站配置，其他语言读局部语言包。"""
+    default_language = config["site"]["lang"]
+    if lang == default_language:
+        return {
+            "site": config["site"],
+            "nav": config["nav"],
+            "footer": config["footer"],
+            "ui": DEFAULT_UI,
+            "localized": False,
+        }
+
+    pack = config.get("locales", {}).get(lang)
+    if not pack:
+        sys.exit(f"缺少语言配置：config/site.json → locales.{lang}")
+    if not pack.get("nav") or not pack.get("footer"):
+        sys.exit(f"locales.{lang} 需要完整的 nav 与 footer 配置")
+    ui_pack = pack.get("ui", {})
+    missing = [key for key in DEFAULT_UI if key not in ui_pack]
+    if missing:
+        sys.exit(f"locales.{lang}.ui 缺少界面文案：{', '.join(missing)}")
+
     return {
-        "site": config["site"],
-        "nav": config["nav"],
-        "footer": config["footer"],
+        "site": {**config["site"], **pack.get("site", {})},
+        "nav": pack["nav"],
+        "footer": pack["footer"],
+        "ui": {**DEFAULT_UI, **ui_pack},
+        "localized": True,
+    }
+
+
+def base_context(config: dict, rel: str, page: dict) -> dict:
+    lang = page.get("lang") or config["site"]["lang"]
+    locale_context = build_locale_context(config, lang)
+    i18n_json = ""
+    if locale_context["localized"]:
+        i18n_json = json.dumps(
+            {key: locale_context["ui"][key] for key in JS_UI_KEYS},
+            ensure_ascii=False,
+        )
+    return {
+        "site": locale_context["site"],
+        "nav": locale_context["nav"],
+        "footer": locale_context["footer"],
+        "ui": locale_context["ui"],
+        "i18n_json": i18n_json,
         "rel": rel,
         "url": make_url(rel),
-        "page": page,
+        "page": {**page, "lang": lang},
     }
 
 
@@ -339,6 +526,7 @@ def normalize_page(page: dict) -> dict:
         "output": page.get("output", ""),
         "theme_toggle": bool(page.get("theme_toggle", False)),
         "home_panel": bool(page.get("home_panel", False)),
+        "lang": page.get("lang"),
     }
 
 
@@ -364,6 +552,7 @@ def render_articles(env: Environment, config: dict, articles: list[dict], target
                 "body_class": "page page--reader",
                 "end_mark": config.get("article", {}).get("default_end_mark", "End of Article"),
                 "output": article["output"],
+                "lang": article["lang"],
             }
         )
         context = base_context(config, rel, page)
@@ -432,7 +621,7 @@ def main() -> int:
     print("构建个人网站")
     reset_dir(BUILD_DIR)
 
-    articles, skipped = load_articles(args.include_drafts)
+    articles, skipped = load_articles(args.include_drafts, config)
     published = [item for item in articles if item["status"] == "published"]
 
     print(f"文章：发现 {len(articles)} 篇可生成（其中 published {len(published)} 篇）")

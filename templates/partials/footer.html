@@ -30,7 +30,7 @@
         {%- if item.get('href') %}
         <a class="site-footer__link" href="{{ url(item.href) }}">{{ item.label }}</a>
         {%- else %}
-        <span class="site-footer__text">{{ item.label }}：{{ item.text }}</span>
+        <span class="site-footer__text">{{ item.label }}{{ ui.footerTextSeparator }}{{ item.text }}</span>
         {%- endif %}
       </p>
       {%- endfor %}

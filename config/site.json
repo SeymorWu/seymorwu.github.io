@@ -1,6 +1,7 @@
 {
   "site": {
     "lang": "zh-CN",
+    "url": "https://seymorwu.github.io",
     "name": "野猫 · 半桶水杂谈",
     "subtitle": "文章 · 评论 · 项目",
     "issue": "NO. 10",
@@ -105,6 +106,136 @@
   },
   "article": {
     "default_end_mark": "End of Article"
+  },
+  "locales": {
+    "en": {
+      "ogLocale": "en_US",
+      "site": {
+        "name": "SeymorWu",
+        "subtitle": "Essays · Criticism · Projects",
+        "description": "A personal archive of essays, criticism, and technical projects.",
+        "themeToggle": {
+          "label": "Toggle light / dark mode",
+          "dark": "Dark",
+          "light": "Light",
+          "title": "Toggle light / dark mode"
+        }
+      },
+      "nav": [
+        { "key": "home", "label": "Home", "href": "index.html" },
+        { "key": "essays", "label": "Essays", "href": "#", "pending": true },
+        { "key": "works", "label": "Works", "href": "#", "pending": true },
+        { "key": "projects", "label": "Projects", "href": "#", "pending": true },
+        { "key": "about", "label": "About", "href": "pages/about.html" }
+      ],
+      "footer": {
+        "copyright": "© {year} SeymorWu. Unless otherwise noted, all text on this site is original.",
+        "columns": [
+          {
+            "label": "Links",
+            "links": [
+              { "label": "Content Index", "href": "index.html#home-index-title" },
+              { "label": "About", "href": "pages/about.html" },
+              { "label": "Sample Article", "href": "pages/articles/sample-article.html" }
+            ]
+          },
+          {
+            "label": "Colophon",
+            "links": [
+              { "label": "Version", "text": "v1.3" },
+              { "label": "Typefaces", "text": "Source Han Serif · Source Han Sans" },
+              { "label": "Build", "text": "Static site generated with Python + Jinja2" }
+            ]
+          }
+        ],
+        "social": [
+          { "label": "GitHub", "href": "https://github.com/seymorwu", "external": true },
+          { "label": "WeChat Official Account", "href": "#", "pending": true },
+          { "label": "Bilibili", "href": "https://space.bilibili.com/360568282", "external": true }
+        ]
+      },
+      "categories": {
+        "随笔": "Essay",
+        "评论": "Criticism",
+        "调查": "Investigation",
+        "札记": "Notes",
+        "虚构": "Fiction"
+      },
+      "statusLabels": {
+        "sample": "Sample",
+        "draft": "Draft"
+      },
+      "ui": {
+        "skipToContent": "Skip to main content",
+        "skipToArticle": "Skip to article",
+        "mainNavLabel": "Main navigation",
+        "navMenuOpen": "Open navigation menu",
+        "navMenuClose": "Close navigation menu",
+        "pendingPageTitle": "Coming soon",
+        "footerTextSeparator": ": ",
+        "shareAndBookmarkLabel": "Share and bookmark",
+        "backToIndex": "Back to article index",
+        "backArrow": "← ",
+        "readerSettings": "Reading settings",
+        "panelTitle": "Reading Preferences",
+        "panelTitleAlt": "",
+        "panelCloseLabel": "Close reading settings",
+        "groupSize": "Text size",
+        "groupSizeAlt": "",
+        "groupWidth": "Reading width",
+        "groupWidthAlt": "",
+        "groupFont": "Typeface",
+        "groupFontAlt": "",
+        "groupWeight": "Weight",
+        "groupWeightAlt": "",
+        "groupTheme": "Theme",
+        "groupThemeAlt": "",
+        "sizeSmallerLabel": "Decrease text size",
+        "sizeLargerLabel": "Increase text size",
+        "sizeLiveTemplate": "Text size: {n} pixels",
+        "widthNarrow": "Narrow",
+        "widthStandard": "Standard",
+        "widthWide": "Wide",
+        "fontSerif": "Serif",
+        "fontSans": "Sans",
+        "weightNormal": "Regular",
+        "weightHeavy": "Bold",
+        "themeLight": "Light",
+        "themePaper": "Paper",
+        "themeDark": "Dark",
+        "panelHint": "Preferences are saved automatically in this browser.",
+        "panelReset": "Reset to defaults",
+        "metaAuthor": "By",
+        "metaPublished": "Published",
+        "metaUpdated": "Updated",
+        "readingPrefix": "",
+        "readingSuffix": " min read",
+        "shareLabelRail": "Share",
+        "shareLabelEnd": "Share this article",
+        "shareCopyAria": "Copy permanent link to this article",
+        "shareCopyText": "Copy",
+        "shareCopied": "Copied",
+        "shareClipboardError": "Couldn't access the clipboard. Please copy the link from the address bar manually.",
+        "shareNativeAria": "Share using the system share sheet",
+        "shareNativeText": "Share",
+        "shareFavAria": "Bookmark this page",
+        "shareFavActiveAria": "Remove bookmark from this page",
+        "shareFavText": "Bookmark",
+        "shareFavActiveText": "Bookmarked",
+        "shareStatusFavOn": "Bookmarked. Find it again in this browser.",
+        "shareStatusFavOff": "Bookmark removed",
+        "tocLabel": "Article contents",
+        "tocTitle": "Contents",
+        "tocTitleAlt": "",
+        "tocFabAria": "Open table of contents",
+        "tocFabText": "Contents",
+        "tocSheetTitle": "Table of contents",
+        "tocCloseAria": "Close table of contents",
+        "tocReadPrefix": "",
+        "tocReadSuffix": "% read",
+        "articleEnd": "End"
+      }
+    }
   },
   "home": {
     "end_mark": "End of Index",

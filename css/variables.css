@@ -8,6 +8,7 @@
    --border-*  结构线粗细
    --space-*   通用间距刻度
    --type-*    全站通用排版参数
+   --site-header-*  版头布局、按钮图标与折叠动效
    --home-*    首页布局与排版参数
    --reader-*  文章阅读器专用参数
    规则：页面样式只引用这些变量，不写死颜色、字号、线宽。
@@ -42,6 +43,7 @@
   --color-header-rule: #182444;
   --color-header-text: #ffffff;
   --color-header-text-dim: rgba(255, 255, 255, 0.82);
+  --color-header-line: rgba(255, 255, 255, 0.24); /* 页头内部分隔线（折叠菜单） */
 
   --color-bg-home: #f4f3ee;       /* 首页背景 */
   --color-bg: #faf9f6;            /* 普通内容页背景 */
@@ -122,10 +124,27 @@
 
   /* ── 首页排版 ────────────────────────────────────────────────────── */
   --home-brand-size: 30px;
+  --home-brand-size-compact: clamp(16px, 12.4vw - 24.4px, 26px); /* <920px 流式字号：320–919px 品牌行始终单行 */
   --home-brand-lh: 1.3;
   --home-issue-size: 14px;
   --home-nav-size: 16px;
   --home-nav-lh: 1.5;
+
+  /* ── 版头（页头）布局与折叠菜单 ─────────────────────────────────── */
+  --site-header-padding-block: var(--space-2);     /* 宽屏版头上下内边距（原 16px） */
+  --site-header-gutter-narrow: var(--space-5);     /* <920px 版头左右留白 */
+  --site-header-gutter-tight: var(--space-4);      /* ≤359px 极窄屏版头左右留白 */
+  --site-header-gutter: var(--site-header-gutter-narrow);
+  --site-header-brand-gap: var(--space-1);         /* 窄屏品牌名与期号间距 */
+  --site-header-tracking-issue-compact: 0.04em;    /* 窄屏期号字距（原 0.08em） */
+  --site-header-toggle-size: 44px;                 /* 菜单按钮与菜单项的最小触控尺寸 */
+  --site-header-icon-width: 24px;
+  --site-header-icon-height: 16px;
+  --site-header-icon-stroke: 2px;
+  --site-header-icon-gap: 5px;                     /* 双横线各自距图标垂直中心的距离 */
+  --site-header-icon-short: 0.65;                  /* 下横线 / 上横线长度比 */
+  --site-header-motion-duration: 220ms;
+  --site-header-motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --home-display-size: clamp(32px, 1.6rem + 4.4vw, 80px);
   --home-display-lh: 1.15;
   --home-display-tracking: -0.01em;
@@ -206,6 +225,21 @@
   --reader-top-space: 40px;
   --reader-bottom-space: 80px;
   --reader-font: var(--font-serif);
+
+  /* 英文文章页局部排版（仅 html[lang="en"] 的文章页取用，中文页面不受影响）：
+     拉丁字面无需中文式宽字距与高行高，正文行高、段距、标题字距单独取值。 */
+  /* 英文优先字族：思源系列的弯引号等标点按全角宽度设计，英文正文改用拉丁衬线；
+     界面与无衬线正文字体复用站内自托管的 Kumbh Sans（拉丁子集）。 */
+  --font-serif-en: Georgia, "Noto Serif", "Source Han Serif SC Web", "Times New Roman", serif;
+  --font-sans-en: "Kumbh Sans Web", "Kumbh Sans", "Helvetica Neue", Arial,
+    "Source Han Sans SC Web", "Noto Sans SC", system-ui, sans-serif;
+  --reader-en-body-lh: 1.72;
+  --reader-en-body-tracking: 0.005em;
+  --reader-en-para-gap: 1.05em;
+  --reader-en-title-lh: 1.18;
+  --reader-en-title-tracking: -0.012em;
+  --reader-en-heading-lh: 1.28;
+  --reader-en-heading-tracking: -0.005em;
 
   /* 三栏阅读：左右辅助栏（宽度 + 与正文的间距） */
   --reader-rail-left: 72px;           /* 左侧分享栏：64–88px */
